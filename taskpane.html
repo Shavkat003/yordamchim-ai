@@ -54,7 +54,7 @@
 
   <div id="settingsModal">
     <div class="card-title">Gemini API Sozlamasi</div>
-    <input type="password" id="apiKey" placeholder="Gemini API kalitini kiriting..." />
+    <input type="password" id="apiKey" placeholder="API kalitini kiriting..." />
     <div class="row">
       <button class="btn" onclick="saveKey()">Saqlash</button>
       <button class="btn btn-sec" onclick="toggleSettings()">Yopish</button>
@@ -323,7 +323,7 @@
 
     async function runAI(customPrompt) {
       var key = document.getElementById('apiKey').value.trim();
-      if (!key) { toggleSettings(); return setStatus('Avval ⚙️ bosib Gemini API kalitini kiriting.', true); }
+      if (!key) { toggleSettings(); return setStatus('Avval ⚙️ bosib API kalitini kiriting.', true); }
       var scope = document.getElementById('aiScope').value;
       var prompt = customPrompt || document.getElementById('aiPrompt').value.trim();
       if (!prompt) return setStatus('Savol yoki vazifa yozing.', true);
@@ -333,17 +333,23 @@
         var docText = await getDocText(scope);
         var fullPrompt = docText ? (prompt + '\n\nMatn:\n' + docText) : prompt;
 
-        var res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + key, {
+        var apiUrl = key.indexOf('AQ.') === 0
+          ? 'https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=' + key
+          : 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + key;
+
+        var res = await fetch(apiUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ contents: [{ parts: [{ text: fullPrompt }] }] })
         });
         var data = await res.json();
+        if (data && data.error) return setStatus('API xatosi: ' + data.error.message, true);
+
         var out = '';
         if (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0]) {
           out = data.candidates[0].content.parts[0].text.trim();
         }
-        if (!out) return setStatus('AI javob qaytarmadi. API kalitni tekshiring.', true);
+        if (!out) return setStatus('AI javob qaytarmadi.', true);
 
         lastAIOutput = out;
         document.getElementById('previewText').textContent = out;
