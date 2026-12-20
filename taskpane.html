@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yordamchim AI</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; margin: 0; padding: 14px; background: #f8fafc; color: #1e293b; }
+    h2 { margin: 0 0 12px; font-size: 18px; color: #0f172a; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+    .card-title { font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 8px; text-transform: uppercase; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    button { flex: 1; padding: 9px 10px; border: none; border-radius: 7px; background: #2563eb; color: #fff; font-size: 13px; font-weight: 500; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    button.sec { background: #e2e8f0; color: #1e293b; }
+    button.sec:hover { background: #cbd5e1; }
+    input, textarea { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; font-size: 13px; margin-bottom: 8px; }
+    #status { font-size: 12px; color: #059669; min-height: 18px; margin-top: 6px; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <h2>✨ Yordamchim AI</h2>
+
+  <div class="card">
+    <div class="card-title">Alifbo o‘girgich</div>
+    <div class="btn-row">
+      <button onclick="runTransform(toCyrillic)">Lotin → Kirill</button>
+      <button onclick="runTransform(toLatin)">Kirill → Lotin</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Matnni tartiblash</div>
+    <div class="btn-row">
+      <button class="sec" onclick="runTransform(cleanText)">Bo‘shliqlarni tozalash</button>
+      <button class="sec" onclick="runTransform(t => t.toUpperCase())">KATTA</button>
+      <button class="sec" onclick="runTransform(t => t.toLowerCase())">kichik</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">AI Yordamchi (Gemini)</div>
+    <input type="password" id="apiKey" placeholder="Gemini API kalitini kiriting (1 marta)" onchange="localStorage.setItem('yordamchim_key', this.value)" />
+    <textarea id="aiPrompt" rows="2" placeholder="Masalan: Imlo xatolarini tuzat va rasmiy uslubda yoz..."></textarea>
+    <button onclick="runAI()">Belgilangan matnga qo‘llash</button>
+  </div>
+
+  <div id="status"></div>
+
+  <script>
+    let hostType = null;
+    Office.onReady((info) => {
+      hostType = info.host;
+      const savedKey = localStorage.getItem('yordamchim_key');
+      if (savedKey) document.getElementById('apiKey').value = savedKey;
+    });
+
+    function setStatus(msg, isErr = false) {
+      const el = document.getElementById('status');
+      el.style.color = isErr ? '#dc2626' : '#059669';
+      el.textContent = msg;
+    }
+
+    function toCyrillic(text) {
+      let s = text.replace(/O['‘’`]/g, 'Ў').replace(/o['‘’`]/g, 'ў')
+                  .replace(/G['‘’`]/g, 'Ғ').replace(/g['‘’`]/g, 'ғ')
+                  .replace(/Sh/g, 'Ш').replace(/SH/g, 'Ш').replace(/sh/g, 'ш')
+                  .replace(/Ch/g, 'Ч').replace(/CH/g, 'Ч').replace(/ch/g, 'ч')
+                  .replace(/Yo/g, 'Ё').replace(/YO/g, 'Ё').replace(/yo/g, 'ё')
+                  .replace(/Yu/g, 'Ю').replace(/YU/g, 'Ю').replace(/yu/g, 'ю')
+                  .replace(/Ya/g, 'Я').replace(/YA/g, 'Я').replace(/ya/g, 'я')
+                  .replace(/Ts/g, 'Ц').replace(/TS/g, 'Ц').replace(/ts/g, 'ц')
+                  .replace(/['‘’`]/g, 'ъ');
+      const map = {A:'А',B:'Б',D:'Д',E:'Е',F:'Ф',G:'Г',H:'Ҳ',I:'И',J:'Ж',K:'К',L:'Л',M:'М',N:'Н',O:'О',P:'П',Q:'Қ',R:'Р',S:'С',T:'Т',U:'У',V:'В',X:'Х',Y:'Й',Z:'З',
+                   a:'а',b:'б',d:'д',e:'е',f:'ф',g:'г',h:'ҳ',i:'и',j:'ж',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',q:'қ',r:'р',s:'с',t:'т',u:'у',v:'в',x:'х',y:'й',z:'з'};
+      return s.replace(/[A-Za-z]/g, c => map[c] || c);
+    }
+
+    function toLatin(text) {
+      const map = {А:'A',Б:'B',В:'V',Г:'G',Д:'D',Е:'E',Ё:'Yo',Ж:'J',З:'Z',И:'I',Й:'Y',К:'K',Л:'L',М:'M',Н:'N',О:'O',П:'P',Р:'R',С:'S',Т:'T',У:'U',Ф:'F',Х:'X',Ц:'Ts',Ч:'Ch',Ш:'Sh',Ъ:"'",Э:'E',Ю:'Yu',Я:'Ya',Ў:"O‘",Қ:'Q',Ғ:"G‘",Ҳ:'H',
+                   а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'j',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ц:'ts',ч:'ch',ш:'sh',ъ:"'",э:'e',ю:'yu',я:'ya',ў:"o‘",қ:'q',ғ:"g‘",ҳ:'h'};
+      return text.replace(/[А-Яа-яЁёЎўҚқҒғҲҳ]/g, c => map[c] || c);
+    }
+
+    function cleanText(text) {
+      return text.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+    }
+
+    async function runTransform(fn) {
+      try {
+        if (hostType === Office.HostType.Word) {
+          await Word.run(async (ctx) => {
+            const sel = ctx.document.getSelection();
+            sel.load('text');
+            await ctx.sync();
+            if (!sel.text) return setStatus('Avval matnni belgilang.', true);
+            sel.insertText(fn(sel.text), Word.InsertLocation.replace);
+            await ctx.sync();
+            setStatus('Bajarildi!');
+          });
+        } else if (hostType === Office.HostType.Excel) {
+          await Excel.run(async (ctx) => {
+            const range = ctx.workbook.getSelectedRange();
+            range.load('values');
+            await ctx.sync();
+            range.values = range.values.map(row => row.map(v => typeof v === 'string' ? fn(v) : v));
+            await ctx.sync();
+            setStatus('Bajarildi!');
+          });
+        } else {
+          setStatus('Bu tugma Word yoki Excel ichida ishlaydi.', true);
+        }
+      } catch (e) { setStatus('Xatolik: ' + e.message, true); }
+    }
+
+    async function runAI() {
+      const key = document.getElementById('apiKey').value.trim();
+      const prompt = document.getElementById('aiPrompt').value.trim() || 'Imlo xatolarini tuzat va ravon qilib yoz:';
+      if (!key) return setStatus('Avval Gemini API kalitini kiriting.', true);
+      setStatus('AI ishlamoqda...');
+      try {
+        let selected = '';
+        if (hostType === Office.HostType.Word) {
+          await Word.run(async (ctx) => {
+            const sel = ctx.document.getSelection();
+            sel.load('text'); await ctx.sync(); selected = sel.text;
+          });
+        } else if (hostType === Office.HostType.Excel) {
+          await Excel.run(async (ctx) => {
+            const r = ctx.workbook.getSelectedRange();
+            r.load('values'); await ctx.sync(); selected = String(r.values[0][0] || '');
+          });
+        }
+        if (!selected) return setStatus('Avval matnni belgilang.', true);
+
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: `${prompt}\n\nFaqat tayyor natijani qaytar:\n${selected}` }] }] })
+        });
+        const data = await res.json();
+        const out = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+        if (!out) return setStatus('AI javob qaytarmadi.', true);
+
+        await runTransform(() => out);
+      } catch (e) { setStatus('Xatolik: ' + e.message, true); }
+    }
+  </script>
+</body>
+</html>
