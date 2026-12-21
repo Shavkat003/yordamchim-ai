@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yordamchim AI</title>
+  <title>Yordamchim AI v3</title>
   <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
   <style>
     * { box-sizing: border-box; }
     body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; font-size: 13px; }
     .topbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: #fff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 10; }
-    .brand { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 15px; }
-    .badge { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: #ecfdf5; color: #059669; font-weight: 600; border: 1px solid #a7f3d0; }
+    .brand { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; white-space: nowrap; }
+    .badge { font-size: 10.5px; padding: 2px 8px; border-radius: 99px; background: #ecfdf5; color: #059669; font-weight: 600; border: 1px solid #a7f3d0; }
     .icon-btn { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 14px; }
     .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px 12px; background: #fff; border-bottom: 1px solid #e2e8f0; }
     .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 4px; border-radius: 10px; border: 1px solid transparent; background: #f8fafc; cursor: pointer; font-size: 11px; font-weight: 600; color: #64748b; }
@@ -43,7 +43,7 @@
 <body>
 
   <div class="topbar">
-    <div class="brand">✨ Yordamchim AI <span class="badge" id="hostBadge">Tayyor</span></div>
+    <div class="brand">✨ Yordamchim AI <span class="badge" id="hostBadge">Tayyor · v3</span></div>
     <button class="icon-btn" onclick="toggleSettings()" title="API Sozlamalari">⚙️</button>
   </div>
 
@@ -166,7 +166,7 @@
     <div class="spacer"></div>
   </div>
 
-  <div id="status">Tayyor.</div>
+  <div id="status">Tayyor · v3</div>
 
   <script>
     var hostType = null;
@@ -185,12 +185,12 @@
       Office.onReady(function(info) {
         hostType = info ? info.host : null;
         var badge = document.getElementById('hostBadge');
-        if (hostType === Office.HostType.Word) badge.textContent = 'Word ulandi';
-        else if (hostType === Office.HostType.Excel) badge.textContent = 'Excel ulandi';
-        else badge.textContent = 'Brauzer';
+        if (hostType === Office.HostType.Word) badge.textContent = 'Word ulandi · v3';
+        else if (hostType === Office.HostType.Excel) badge.textContent = 'Excel ulandi · v3';
+        else badge.textContent = 'Brauzer · v3';
       });
     } else {
-      document.getElementById('hostBadge').textContent = 'Brauzer';
+      document.getElementById('hostBadge').textContent = 'Brauzer · v3';
     }
 
     function setStatus(msg, isErr) {
@@ -359,7 +359,7 @@
           .then(function(data) {
             if (data && data.error) { setStatus('API xatosi: ' + data.error.message, true); return; }
             var out = '';
-            if (data && data.choices && data.choices[0] && data.choices[0].message) {
+            if (data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) {
               out = data.choices[0].message.content.trim();
             } else if (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0]) {
               out = data.candidates[0].content.parts[0].text.trim();
