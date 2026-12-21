@@ -3,114 +3,202 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yordamchim AI v3</title>
+  <title>Yordamchim AI v4</title>
   <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
   <style>
     * { box-sizing: border-box; }
-    body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; font-size: 13px; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: #fff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 10; }
-    .brand { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; white-space: nowrap; }
-    .badge { font-size: 10.5px; padding: 2px 8px; border-radius: 99px; background: #ecfdf5; color: #059669; font-weight: 600; border: 1px solid #a7f3d0; }
-    .icon-btn { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 14px; }
-    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px 12px; background: #fff; border-bottom: 1px solid #e2e8f0; }
-    .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 4px; border-radius: 10px; border: 1px solid transparent; background: #f8fafc; cursor: pointer; font-size: 11px; font-weight: 600; color: #64748b; }
-    .tab span { font-size: 16px; }
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; font-size: 12.5px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; background: #fff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 20; }
+    .brand { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13.5px; white-space: nowrap; }
+    .badge { font-size: 10px; padding: 2px 7px; border-radius: 99px; background: #ecfdf5; color: #059669; font-weight: 600; border: 1px solid #a7f3d0; }
+    .top-actions { display: flex; gap: 4px; }
+    .icon-btn { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 7px; padding: 4px 8px; cursor: pointer; font-size: 12.5px; color: #0f172a; }
+    .icon-btn:hover { background: #e2e8f0; }
+
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 6px 8px; background: #fff; border-bottom: 1px solid #e2e8f0; }
+    .tab { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 6px 3px; border-radius: 7px; border: 1px solid transparent; background: #f8fafc; cursor: pointer; font-size: 11px; font-weight: 600; color: #64748b; white-space: nowrap; }
     .tab.active { background: #eff6ff; color: #2563eb; border-color: #bfdbfe; }
-    .content { padding: 12px; }
+
+    .content { padding: 9px; }
     .panel { display: none; }
     .panel.active { display: block; }
-    .hero { background: linear-gradient(135deg, #eff6ff 0%, #ecfdf5 100%); border: 1px solid #dbeafe; border-radius: 12px; padding: 12px; margin-bottom: 10px; text-align: center; }
-    .hero h3 { margin: 0 0 4px; font-size: 15px; }
-    .hero p { margin: 0; font-size: 12px; color: #64748b; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
-    .card-title { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 8px; }
-    textarea, input, select { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 13px; margin-bottom: 8px; outline: none; background: #fff; }
-    .btn { width: 100%; padding: 9px 12px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; margin-bottom: 8px; }
+    .card-title { font-size: 10.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+
+    textarea, input, select { width: 100%; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 7px; font-family: inherit; font-size: 12.5px; margin-bottom: 6px; outline: none; background: #fff; color: #0f172a; }
+    textarea:focus, input:focus, select:focus { border-color: #2563eb; }
+    label.inline-check { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #334155; margin-bottom: 6px; cursor: pointer; }
+    label.inline-check input { width: auto; margin: 0; }
+
+    .btn { width: 100%; padding: 8px 10px; border: none; border-radius: 7px; background: #2563eb; color: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; }
     .btn:hover { background: #1d4ed8; }
+    .btn-sm { padding: 5px 8px; font-size: 11px; border-radius: 6px; }
     .btn-sec { background: #f1f5f9; color: #0f172a; border: 1px solid #e2e8f0; }
+    .btn-sec:hover { background: #e2e8f0; }
     .btn-green { background: #059669; color: #fff; }
-    .row { display: flex; gap: 6px; margin-bottom: 6px; }
-    .row .btn { flex: 1; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .chip { font-size: 11.5px; padding: 5px 10px; border-radius: 99px; background: #fff; border: 1px solid #cbd5e1; cursor: pointer; color: #334155; font-weight: 500; }
-    #previewBox { display: none; background: #f0fdf4; border: 1px solid #86efac; border-radius: 10px; padding: 10px; margin-top: 10px; }
-    #previewText { white-space: pre-wrap; font-size: 12.5px; max-height: 200px; overflow-y: auto; background: #fff; padding: 8px; border-radius: 6px; border: 1px solid #dcfce7; margin-bottom: 8px; }
-    #settingsModal { display: none; background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; margin: 10px 12px 0; }
-    #status { position: fixed; bottom: 0; left: 0; right: 0; padding: 7px 12px; font-size: 12px; font-weight: 600; background: #fff; border-top: 1px solid #e2e8f0; color: #059669; min-height: 30px; }
-    .spacer { height: 45px; }
+    .btn-green:hover { background: #047857; }
+    .btn-red { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+    .row { display: flex; gap: 5px; margin-bottom: 5px; }
+    .row .btn, .row select { flex: 1; margin-bottom: 0; }
+    .row-wrap { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .chip { font-size: 11px; padding: 4px 8px; border-radius: 99px; background: #f8fafc; border: 1px solid #cbd5e1; cursor: pointer; color: #334155; }
+    .chip:hover { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+    .chip-custom { background: #fefce8; border-color: #fde68a; }
+
+    #settingsModal { display: none; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; margin: 8px 9px 0; }
+    .hint { font-size: 11px; color: #64748b; margin: 0 0 6px; line-height: 1.4; }
+
+    /* Chat */
+    #chatLog { max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 4px 0; margin-bottom: 6px; }
+    .msg { padding: 8px 10px; border-radius: 9px; font-size: 12.5px; line-height: 1.45; word-wrap: break-word; }
+    .msg-user { background: #2563eb; color: #fff; align-self: flex-end; max-width: 90%; }
+    .msg-user .meta { font-size: 10px; opacity: 0.85; margin-top: 3px; }
+    .msg-ai { background: #f1f5f9; border: 1px solid #e2e8f0; color: #0f172a; align-self: flex-start; width: 100%; }
+    .msg-ai p { margin: 0 0 5px; }
+    .msg-ai p:last-child { margin-bottom: 0; }
+    .msg-ai ul, .msg-ai ol { margin: 3px 0 5px 18px; padding: 0; }
+    .msg-ai h3, .msg-ai h4 { margin: 4px 0; font-size: 13px; }
+    .msg-ai table { border-collapse: collapse; width: 100%; margin: 5px 0; font-size: 11.5px; background: #fff; }
+    .msg-ai th, .msg-ai td { border: 1px solid #94a3b8; padding: 3px 5px; text-align: left; vertical-align: top; }
+    .msg-ai th { background: #e2e8f0; }
+    .msg-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; padding-top: 5px; border-top: 1px solid #cbd5e1; }
+    .msg-empty { text-align: center; color: #64748b; font-size: 12px; padding: 14px 6px; }
+
+    /* Diff cards */
+    .diff-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px; margin-bottom: 6px; background: #fff; }
+    .diff-old { background: #fee2e2; color: #991b1b; padding: 2px 5px; border-radius: 4px; text-decoration: line-through; display: inline-block; margin-bottom: 3px; word-break: break-word; }
+    .diff-new { background: #dcfce7; color: #166534; padding: 2px 5px; border-radius: 4px; font-weight: 600; display: inline-block; margin-bottom: 3px; word-break: break-word; }
+    .diff-reason { font-size: 11px; color: #475569; margin: 3px 0 6px; }
+
+    /* Preview box */
+    .preview-box { display: none; background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; padding: 8px; margin-top: 7px; }
+    .preview-inner { background: #fff; border: 1px solid #dcfce7; border-radius: 6px; padding: 7px; max-height: 190px; overflow-y: auto; margin-bottom: 6px; font-size: 12px; line-height: 1.45; }
+    .preview-inner table { border-collapse: collapse; width: 100%; font-size: 11px; }
+    .preview-inner th, .preview-inner td { border: 1px solid #64748b; padding: 3px 5px; }
+
+    /* History & Prompts */
+    .list-item { border: 1px solid #e2e8f0; border-radius: 7px; padding: 7px 8px; margin-bottom: 5px; background: #f8fafc; }
+    .list-item-title { font-weight: 600; font-size: 12px; color: #0f172a; margin-bottom: 2px; word-break: break-word; }
+    .list-item-meta { font-size: 10.5px; color: #64748b; margin-bottom: 5px; }
+
+    #statusBar { position: fixed; bottom: 0; left: 0; right: 0; padding: 6px 10px; font-size: 11.5px; font-weight: 600; background: #fff; border-top: 1px solid #e2e8f0; color: #059669; min-height: 28px; z-index: 30; }
+    .spacer { height: 42px; }
   </style>
 </head>
 <body>
 
   <div class="topbar">
-    <div class="brand">✨ Yordamchim AI <span class="badge" id="hostBadge">Tayyor · v3</span></div>
-    <button class="icon-btn" onclick="toggleSettings()" title="API Sozlamalari">⚙️</button>
+    <div class="brand">✨ Yordamchim AI <span class="badge" id="hostBadge">Tayyor · v4</span></div>
+    <div class="top-actions">
+      <button class="icon-btn" onclick="newChat()" title="Yangi suhbat">+ Yangi</button>
+      <button class="icon-btn" onclick="toggleSettings()" title="API Sozlamalari">⚙️</button>
+    </div>
   </div>
 
   <div id="settingsModal">
-    <div class="card-title">AI API Sozlamasi (Groq yoki Gemini)</div>
-    <input type="password" id="apiKey" placeholder="gsk_... yoki AIza... kalitini kiriting" />
+    <div class="card-title">API Sozlamalari</div>
+    <input type="password" id="apiKey" placeholder="gsk_... yoki AQ./AIza... kalitini kiriting" />
+    <label class="hint" for="groqModel">Groq modeli (o‘zgartirish shart emas):</label>
+    <input type="text" id="groqModel" value="openai/gpt-oss-120b" />
     <div class="row">
-      <button class="btn" onclick="saveKey()">Saqlash</button>
+      <button class="btn" onclick="saveSettings()">Saqlash</button>
       <button class="btn btn-sec" onclick="toggleSettings()">Yopish</button>
     </div>
+    <p class="hint" style="margin-top:5px;">API kalit, tarix va saqlangan buyruqlar faqat shu kompyuterda saqlanadi.</p>
   </div>
 
   <div class="tabs">
-    <div class="tab active" onclick="switchTab('ai', this)"><span>💬</span>AI Chat</div>
-    <div class="tab" onclick="switchTab('translate', this)"><span>🌐</span>Tarjima</div>
-    <div class="tab" onclick="switchTab('alpha', this)"><span>🔤</span>Alifbo</div>
-    <div class="tab" onclick="switchTab('num', this)"><span>🔢</span>Son→So‘z</div>
-    <div class="tab" onclick="switchTab('tpl', this)"><span>📄</span>Shablon</div>
-    <div class="tab" onclick="switchTab('fmt', this)"><span>🎨</span>Format</div>
+    <div class="tab active" onclick="switchTab('chat', this)">💬 Chat</div>
+    <div class="tab" onclick="switchTab('check', this)">✅ Tekshir</div>
+    <div class="tab" onclick="switchTab('translate', this)">🌐 Tarjima</div>
+    <div class="tab" onclick="switchTab('alpha', this)">🔤 Alifbo</div>
+    <div class="tab" onclick="switchTab('num', this)">🔢 Son→So‘z</div>
+    <div class="tab" onclick="switchTab('tpl', this)">📄 Shablon</div>
+    <div class="tab" onclick="switchTab('table', this)">📊 Jadval</div>
+    <div class="tab" onclick="switchTab('fmt', this)">🎨 Format</div>
+    <div class="tab" onclick="switchTab('history', this)">🗂 Tarix</div>
   </div>
 
   <div class="content">
-    <div id="tab-ai" class="panel active">
-      <div class="hero">
-        <h3>Hujjatlar uchun AI Yordamchi</h3>
-        <p>Yozing, tahrirlang, tartiblang — natijani tasdiqlaganingizdan so‘ng qo‘yaman.</p>
-      </div>
+
+    <!-- CHAT -->
+    <div id="tab-chat" class="panel active">
       <div class="card">
-        <select id="aiScope">
-          <option value="selection">📌 Belgilangan matn</option>
-          <option value="body">📄 Butun hujjat (Word)</option>
-          <option value="none">💬 Faqat chat (hujjatsiz)</option>
-        </select>
-        <textarea id="aiPrompt" rows="3" placeholder="Savol yoki vazifani yozing..."></textarea>
-        <button class="btn" onclick="runAI()">✨ AI ga yuborish</button>
-        <div class="chips">
-          <div class="chip" onclick="quickAI('Imlo va grammatik xatolarni tuzat, ma’nosini saqla')">🔵 Imloni tuzatish</div>
-          <div class="chip" onclick="quickAI('Rasmiy ish yuritish uslubida qayta yoz')">🟣 Rasmiy uslub</div>
-          <div class="chip" onclick="quickAI('Matnni qisqartirib, eng asosiy fikrlarni qoldir')">🟢 Qisqartirish</div>
-          <div class="chip" onclick="quickAI('Matnni chiroyli kengaytirib, batafsilroq yoz')">🟠 Kengaytirish</div>
-          <div class="chip" onclick="quickAI('Ushbu matndan asosiy xulosalarni ro‘yxat qilib chiqar')">🟡 Xulosa chiqarish</div>
-        </div>
-      </div>
-      <div id="previewBox">
-        <div class="card-title" style="color:#047857;">✅ AI Natijasi</div>
-        <div id="previewText"></div>
         <div class="row">
-          <button class="btn btn-green" onclick="applyPreview('replace')">Hujjatga qo‘yish</button>
-          <button class="btn btn-sec" onclick="applyPreview('after')">Pastiga qo‘shish</button>
+          <select id="chatScope">
+            <option value="none">💬 Faqat chat (hujjatsiz)</option>
+            <option value="selection">📌 Belgilangan matn</option>
+            <option value="body">📄 Butun hujjat</option>
+          </select>
+          <select id="chatTone">
+            <option value="rasmiy">Rasmiy</option>
+            <option value="oddiy">Oddiy</option>
+            <option value="qisqa">Qisqa</option>
+          </select>
         </div>
+
+        <div id="chatLog">
+          <div class="msg-empty">Savol yozing yoki hujjatdan matn belgilab, tez tugmalardan birini bosing. Suhbat davom ettiriladi.</div>
+        </div>
+
+        <textarea id="chatInput" rows="2" placeholder="Savol yoki davomiy buyruq yozing..."></textarea>
+        <button class="btn" onclick="sendChat()">✨ Yuborish</button>
+
+        <div class="row-wrap" id="quickChips">
+          <div class="chip" onclick="quickPrompt('Imlo va grammatik xatolarni tuzat, ma’nosini saqla', true)">Imlo tuzatish</div>
+          <div class="chip" onclick="quickPrompt('Rasmiy ish yuritish uslubida qayta yoz', true)">Rasmiy uslub</div>
+          <div class="chip" onclick="quickPrompt('Matnni qisqartirib, eng asosiy fikrlarni qoldir', true)">Qisqartirish</div>
+          <div class="chip" onclick="quickPrompt('Ushbu matndan asosiy xulosalarni ro‘yxat qilib chiqar', true)">Xulosa</div>
+          <div class="chip" onclick="quickPrompt('Ushbu ma’lumotni chiroyli Markdown jadval ko‘rinishida tartiblab ber', true)">Jadval qilish</div>
+        </div>
+        <div class="row-wrap" id="customChips"></div>
       </div>
     </div>
 
+    <!-- CHECK (DIFF) -->
+    <div id="tab-check" class="panel">
+      <div class="card">
+        <div class="card-title">Oldin / Keyin tekshiruv</div>
+        <p class="hint">Matndagi imlo, tinish va uslub xatolarini kartochkalarga ajratadi. Har birini ko‘rib, tasdiqlaysiz.</p>
+        <select id="checkScope">
+          <option value="selection">📌 Belgilangan matn</option>
+          <option value="body">📄 Butun hujjat</option>
+        </select>
+        <button class="btn" onclick="runProofread()">🔍 Xatolarni tekshirish</button>
+      </div>
+      <div id="checkStatus" class="hint" style="margin:4px 2px;"></div>
+      <button id="fixAllBtn" class="btn btn-green btn-sm" style="display:none; margin-bottom:6px;" onclick="fixAllDiffs()">Barchasini tuzatish</button>
+      <div id="diffList"></div>
+    </div>
+
+    <!-- TRANSLATE -->
     <div id="tab-translate" class="panel">
       <div class="card">
-        <div class="card-title">Matnni tarjima qilish</div>
+        <div class="card-title">Tarjima</div>
+        <select id="trScope">
+          <option value="selection">📌 Belgilangan matn</option>
+          <option value="body">📄 Butun hujjat</option>
+        </select>
         <select id="trLang">
-          <option value="O'zbek tiliga (lotin alifbosida)">🇺🇿 O‘zbekchaga (Lotin)</option>
-          <option value="O'zbek tiliga (kirill alifbosida)">🇺🇿 O‘zbekchaga (Kirill)</option>
+          <option value="O‘zbek tiliga (lotin alifbosida)">🇺🇿 O‘zbekchaga (Lotin)</option>
+          <option value="O‘zbek tiliga (kirill alifbosida)">🇺🇿 O‘zbekchaga (Kirill)</option>
           <option value="Rus tiliga">🇷🇺 Ruschaga</option>
           <option value="Ingliz tiliga">🇬🇧 Inglizchaga</option>
           <option value="Nemis tiliga">🇩🇪 Nemischaga</option>
         </select>
-        <button class="btn" onclick="runTranslate()">🌐 Belgilangan matnni tarjima qilish</button>
+        <button class="btn" onclick="runTranslate()">🌐 Tarjima qilish</button>
+        <div id="trOut" class="preview-box">
+          <div id="trOutText" class="preview-inner"></div>
+          <div class="row">
+            <button class="btn btn-green btn-sm" onclick="applyStoredHtml(lastTranslateRaw, 'replace')">Almashtirish</button>
+            <button class="btn btn-sec btn-sm" onclick="applyStoredHtml(lastTranslateRaw, 'after')">Pastiga</button>
+            <button class="btn btn-sec btn-sm" onclick="copyText(lastTranslateRaw)">Nusxa</button>
+          </div>
+        </div>
       </div>
     </div>
 
+    <!-- ALPHABET -->
     <div id="tab-alpha" class="panel">
       <div class="card">
         <div class="card-title">Lotin ↔ Kirill o‘girgich</div>
@@ -118,15 +206,19 @@
           <option value="selection">📌 Faqat belgilangan matn</option>
           <option value="body">📄 Butun hujjat (Word)</option>
         </select>
+        <label class="inline-check">
+          <input type="checkbox" id="alphaKeepFmt" checked />
+          Formatni saqlash (qalin, kursiv, jadval, shrift)
+        </label>
         <div class="row">
-          <button class="btn" onclick="runTransform(toCyrillic, document.getElementById('alphaScope').value)">Lotin → Kirill</button>
-          <button class="btn" onclick="runTransform(toLatin, document.getElementById('alphaScope').value)">Kirill → Lotin</button>
+          <button class="btn" onclick="runAlpha('cyr')">Lotin → Kirill</button>
+          <button class="btn" onclick="runAlpha('lat')">Kirill → Lotin</button>
         </div>
       </div>
       <div class="card">
-        <div class="card-title">Matnni tozalash va registr</div>
+        <div class="card-title">Matn tozalash va registr</div>
         <div class="row">
-          <button class="btn btn-sec" onclick="runTransform(cleanText)">Bo‘shliqlarni tozalash</button>
+          <button class="btn btn-sec" onclick="runTransform(cleanText, document.getElementById('alphaScope').value)">Ortiqcha bo‘shliqlarni tozalash</button>
         </div>
         <div class="row">
           <button class="btn btn-sec" onclick="runTransform(toUpper)">KATTA</button>
@@ -136,65 +228,212 @@
       </div>
     </div>
 
+    <!-- NUMBER TO WORDS -->
     <div id="tab-num" class="panel">
       <div class="card">
-        <div class="card-title">Sonlarni so‘z bilan yozish</div>
-        <p style="margin:0 0 8px; color:#64748b; font-size:12px;">Hujjatda raqamni belgilang (masalan: <b>1250000</b>) va tugmani bosing:</p>
-        <button class="btn" onclick="runTransform(numToUzWords)">🇺🇿 So‘zga o‘girish (so‘m)</button>
+        <div class="card-title">Son → So‘z (O‘zbekcha va Ruscha)</div>
+        <div class="row">
+          <select id="numLang">
+            <option value="uz_lat">O‘zbek (Lotin)</option>
+            <option value="uz_cyr">O‘zbek (Kirill)</option>
+            <option value="ru">Ruscha (прописью)</option>
+          </select>
+          <select id="numCurr">
+            <option value="uzs">so‘m / сум</option>
+            <option value="usd">USD ($)</option>
+            <option value="rub">rubl / руб.</option>
+            <option value="none">Valyutasiz</option>
+          </select>
+        </div>
+        <label class="inline-check">
+          <input type="checkbox" id="numIncludeDigits" />
+          Raqamni qavs oldida qoldirish: <b>1 250 000 so‘m (...)</b>
+        </label>
+        <label class="inline-check">
+          <input type="checkbox" id="numCapFirst" />
+          Bosh harfni katta qilish
+        </label>
+        <input type="text" id="numInput" placeholder="Masalan: 1 214 500,50 (bo‘sh bo‘lsa hujjatdan oladi)" />
+        <div class="row">
+          <button class="btn btn-sec" onclick="calcNumWords()">Hisoblash</button>
+          <button class="btn" onclick="runNumToDoc('replace')">Hujjatga qo‘yish</button>
+        </div>
+        <div id="numOut" class="preview-box">
+          <div id="numOutText" class="preview-inner"></div>
+          <div class="row">
+            <button class="btn btn-green btn-sm" onclick="insertPlainToDoc(lastNumOutput, 'replace')">Almashtirish</button>
+            <button class="btn btn-sec btn-sm" onclick="copyText(lastNumOutput)">Nusxa</button>
+          </div>
+        </div>
       </div>
     </div>
 
+    <!-- TEMPLATES -->
     <div id="tab-tpl" class="panel">
       <div class="card">
-        <div class="card-title">Tayyor rasmiy shablonlar (Word)</div>
-        <button class="btn btn-sec" style="margin-bottom:6px; text-align:left;" onclick="insertTemplate('ariza')">📄 Ariza namunasi</button>
-        <button class="btn btn-sec" style="margin-bottom:6px; text-align:left;" onclick="insertTemplate('tushuntirish')">📄 Tushuntirish xati</button>
-        <button class="btn btn-sec" style="margin-bottom:6px; text-align:left;" onclick="insertTemplate('xat')">📄 Rasmiy xat blankasi</button>
-        <button class="btn btn-sec" style="text-align:left;" onclick="insertTemplate('dalolatnoma')">📄 Dalolatnoma (Akt)</button>
+        <div class="card-title">Hujjat konstruktori (Shablon + AI)</div>
+        <select id="tplType" onchange="renderTplFields()">
+          <option value="ariza">📄 Ariza</option>
+          <option value="tushuntirish">📄 Tushuntirish xati</option>
+          <option value="xat">📄 Rasmiy xat</option>
+          <option value="dalolatnoma">📄 Dalolatnoma (Akt)</option>
+          <option value="shartnoma">📄 Loyiha / Xizmat shartnomasi</option>
+        </select>
+        <div id="tplFields"></div>
+        <div class="row">
+          <button class="btn" onclick="buildTemplateAI()">✨ AI bilan tayyorlash</button>
+          <button class="btn btn-sec" onclick="insertTemplateOffline()">Tez blanka</button>
+        </div>
+        <div id="tplOut" class="preview-box">
+          <div id="tplOutText" class="preview-inner"></div>
+          <div class="row">
+            <button class="btn btn-green btn-sm" onclick="applyStoredHtml(lastTplRaw, 'replace')">Word’ga qo‘yish</button>
+            <button class="btn btn-sec btn-sm" onclick="copyText(lastTplRaw)">Nusxa</button>
+          </div>
+        </div>
       </div>
     </div>
 
+    <!-- TABLE & EXCEL -->
+    <div id="tab-table" class="panel">
+      <div class="card">
+        <div class="card-title">Word jadval yasagich</div>
+        <p class="hint">Qatorlarni vergul, nuqta-vergul (;), | yoki Tab bilan ajrating — yoki vazifa yozib AI bilan jadval tuzing.</p>
+        <textarea id="tblRaw" rows="3" placeholder="Nomi; Soni; Narxi&#10;G‘isht; 1000; 1500&#10;Sement; 50; 65000"></textarea>
+        <div class="row">
+          <button class="btn btn-sec" onclick="buildTableLocal()">Tez jadval</button>
+          <button class="btn" onclick="buildTableAI()">✨ AI jadval</button>
+        </div>
+        <div id="tblPreviewBox" class="preview-box">
+          <div id="tblPreview" class="preview-inner"></div>
+          <div class="row">
+            <button class="btn btn-green btn-sm" onclick="insertLastTable()">Hujjat / Excel’ga qo‘yish</button>
+            <button class="btn btn-sec btn-sm" onclick="copyText(lastTableMd)">Nusxa</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Excel 2016 Formula yordamchisi</div>
+        <textarea id="exDesc" rows="2" placeholder="Masalan: A2:A20 ichida 100000 dan katta qiymatlarni yig‘ib ber"></textarea>
+        <div class="row">
+          <button class="btn" onclick="runExcelFormula()">Formula yozish</button>
+          <button class="btn btn-sec" onclick="explainExcelError()">Xatoni tushuntirish</button>
+        </div>
+        <div id="exOut" class="preview-box">
+          <input type="text" id="exFormula" readonly style="font-family:Consolas,monospace;font-weight:700;" />
+          <div id="exExplain" class="hint" style="color:#0f172a;margin-bottom:6px;"></div>
+          <div class="row">
+            <button class="btn btn-green btn-sm" onclick="insertExcelFormula()">Yacheykaga qo‘yish</button>
+            <button class="btn btn-sec btn-sm" onclick="copyText(document.getElementById('exFormula').value)">Nusxa</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORMAT -->
     <div id="tab-fmt" class="panel">
       <div class="card">
         <div class="card-title">Tezkor formatlash (Word)</div>
         <button class="btn" style="margin-bottom:6px;" onclick="formatOfficial()">✨ Rasmiy standart (Times New Roman 14)</button>
         <button class="btn btn-sec" style="margin-bottom:6px;" onclick="formatHeading()">📌 Belgilangan matnni Sarlavha qilish</button>
+        <div class="row" style="margin-bottom:6px;">
+          <button class="btn btn-sec btn-sm" onclick="formatAlign('Left')">Chap</button>
+          <button class="btn btn-sec btn-sm" onclick="formatAlign('Centered')">Markaz</button>
+          <button class="btn btn-sec btn-sm" onclick="formatAlign('Right')">O‘ng</button>
+          <button class="btn btn-sec btn-sm" onclick="formatAlign('Justified')">Ikki chet</button>
+        </div>
         <button class="btn btn-sec" onclick="runTransform(cleanText, 'body')">🧹 Ortiqcha bo‘shliqlarni tozalash</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Imzo jadvali qo‘shish (2 ustunli)</div>
+        <input type="text" id="sigLeft" value="Buyurtmachi / Rahbar" placeholder="Chap ustun" />
+        <input type="text" id="sigRight" value="Ijrochi / Mas’ul" placeholder="O‘ng ustun" />
+        <button class="btn btn-sec" onclick="insertSignatureTable()">✍️ Imzo blokini qo‘yish</button>
+      </div>
+    </div>
+
+    <!-- HISTORY & CUSTOM PROMPTS -->
+    <div id="tab-history" class="panel">
+      <div class="card">
+        <div class="card-title">Mening buyruqlarim (Chat’da tugma bo‘ladi)</div>
+        <input type="text" id="promptName" placeholder="Tugma nomi (masalan: Akt xulosasi)" />
+        <textarea id="promptText" rows="2" placeholder="AI ga beriladigan buyruq matni..."></textarea>
+        <button class="btn btn-sm" onclick="addCustomPrompt()">+ Buyruqni saqlash</button>
+        <div id="savedPromptsList" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Suhbatlar tarixi</span>
+          <button class="btn btn-red btn-sm" style="width:auto;" onclick="clearAllHistory()">Tozalash</button>
+        </div>
+        <div id="historyList"></div>
       </div>
     </div>
 
     <div class="spacer"></div>
   </div>
 
-  <div id="status">Tayyor · v3</div>
+  <div id="statusBar">Tayyor · v4</div>
 
   <script>
     var hostType = null;
-    var lastAIOutput = '';
+    var activeChatId = null;
+    var chatMessages = [];
+    var chatHistoryList = [];
+    var customPrompts = [];
+    var diffItems = [];
+    var lastTranslateRaw = '';
+    var lastNumOutput = '';
+    var lastTplRaw = '';
+    var lastTableHtml = '';
+    var lastTableRows = [];
+    var lastTableMd = '';
 
     window.onerror = function(msg) {
       setStatus('Xato: ' + msg, true);
     };
 
-    try {
-      var savedKey = localStorage.getItem('yordamchim_key');
-      if (savedKey) document.getElementById('apiKey').value = savedKey;
-    } catch (e) {}
+    function lsGet(k, fallback) {
+      try {
+        var v = localStorage.getItem(k);
+        return v ? JSON.parse(v) : fallback;
+      } catch (e) { return fallback; }
+    }
+    function lsSet(k, obj) {
+      try { localStorage.setItem(k, JSON.stringify(obj)); } catch (e) {}
+    }
+
+    (function initStorage() {
+      try {
+        var savedKey = localStorage.getItem('yordamchim_key');
+        if (savedKey) document.getElementById('apiKey').value = savedKey;
+        var savedModel = localStorage.getItem('yordamchim_groq_model');
+        if (savedModel) document.getElementById('groqModel').value = savedModel;
+      } catch (e) {}
+      chatHistoryList = lsGet('yordamchim_chats_v4', []);
+      customPrompts = lsGet('yordamchim_prompts_v4', []);
+      renderCustomPrompts();
+      renderHistoryList();
+      renderTplFields();
+    })();
 
     if (typeof Office !== 'undefined' && Office.onReady) {
       Office.onReady(function(info) {
         hostType = info ? info.host : null;
         var badge = document.getElementById('hostBadge');
-        if (hostType === Office.HostType.Word) badge.textContent = 'Word ulandi · v3';
-        else if (hostType === Office.HostType.Excel) badge.textContent = 'Excel ulandi · v3';
-        else badge.textContent = 'Brauzer · v3';
+        if (hostType === Office.HostType.Word) badge.textContent = 'Word ulandi · v4';
+        else if (hostType === Office.HostType.Excel) badge.textContent = 'Excel ulandi · v4';
+        else badge.textContent = 'Brauzer · v4';
       });
     } else {
-      document.getElementById('hostBadge').textContent = 'Brauzer · v3';
+      document.getElementById('hostBadge').textContent = 'Brauzer · v4';
     }
 
     function setStatus(msg, isErr) {
-      var el = document.getElementById('status');
+      var el = document.getElementById('statusBar');
       el.style.color = isErr ? '#dc2626' : '#059669';
       el.textContent = msg;
     }
@@ -204,10 +443,13 @@
       m.style.display = (m.style.display === 'block') ? 'none' : 'block';
     }
 
-    function saveKey() {
-      try { localStorage.setItem('yordamchim_key', document.getElementById('apiKey').value.trim()); } catch (e) {}
+    function saveSettings() {
+      try {
+        localStorage.setItem('yordamchim_key', document.getElementById('apiKey').value.trim());
+        localStorage.setItem('yordamchim_groq_model', document.getElementById('groqModel').value.trim() || 'openai/gpt-oss-120b');
+      } catch (e) {}
       toggleSettings();
-      setStatus('API kalit saqlandi!');
+      setStatus('Sozlamalar saqlandi!');
     }
 
     function switchTab(name, el) {
@@ -215,234 +457,625 @@
       var panels = document.querySelectorAll('.panel');
       for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
       for (var j = 0; j < panels.length; j++) panels[j].classList.remove('active');
-      el.classList.add('active');
-      document.getElementById('tab-' + name).classList.add('active');
+      if (el) el.classList.add('active');
+      else {
+        var map = { chat:0, check:1, translate:2, alpha:3, num:4, tpl:5, table:6, fmt:7, history:8 };
+        if (typeof map[name] === 'number' && tabs[map[name]]) tabs[map[name]].classList.add('active');
+      }
+      var target = document.getElementById('tab-' + name);
+      if (target) target.classList.add('active');
     }
 
+    function escHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function copyText(txt) {
+      if (!txt) { setStatus('Nusxalash uchun matn yo‘q.', true); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function() {
+          setStatus('Buferga nusxalandi!');
+        }).catch(function() { fallbackCopy(txt); });
+      } else {
+        fallbackCopy(txt);
+      }
+    }
+
+    function fallbackCopy(txt) {
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); setStatus('Buferga nusxalandi!'); }
+      catch (e) { setStatus('Nusxalab bo‘lmadi.', true); }
+      document.body.removeChild(ta);
+    }
+
+    /* -------- MARKDOWN -> CLEAN HTML (FOR UI AND WORD) -------- */
+    function inlineMd(escaped) {
+      var s = escaped;
+      s = s.replace(/`([^`\n]+)`/g, '<code style="background:#e2e8f0;padding:1px 3px;border-radius:3px;">$1</code>');
+      s = s.replace(/\*\*([^\n]+?)\*\*/g, '<strong>$1</strong>');
+      s = s.replace(/__([^\n]+?)__/g, '<strong>$1</strong>');
+      s = s.replace(/(^|[\s(>])\*([^\s*](?:[^*\n]*?[^\s*])?)\*(?=[\s.,;:!?)]|$)/g, '$1<em>$2</em>');
+      return s;
+    }
+
+    function parsePipeCells(line) {
+      var t = line.trim();
+      if (t.charAt(0) === '|') t = t.substring(1);
+      if (t.charAt(t.length - 1) === '|') t = t.substring(0, t.length - 1);
+      var parts = t.split('|');
+      var res = [];
+      for (var i = 0; i < parts.length; i++) res.push(parts[i].trim());
+      return res;
+    }
+
+    function isSepRow(line) {
+      var t = line.trim();
+      return /^\|?[\s:\-]+\|[\s:\-\|]+\|?$/.test(t) && t.indexOf('-') !== -1;
+    }
+
+    function mdToHtml(raw, forWord) {
+      var lines = String(raw || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+      var html = [];
+      var i = 0;
+      var tdStyle = forWord
+        ? 'border:1px solid #000000;padding:4px 6px;vertical-align:top;font-family:Times New Roman,serif;font-size:12pt;'
+        : 'border:1px solid #94a3b8;padding:3px 5px;vertical-align:top;';
+      var thStyle = forWord
+        ? 'border:1px solid #000000;padding:4px 6px;vertical-align:top;background:#f1f5f9;font-weight:bold;font-family:Times New Roman,serif;font-size:12pt;'
+        : 'border:1px solid #94a3b8;padding:3px 5px;vertical-align:top;background:#e2e8f0;font-weight:bold;';
+      var tblStyle = forWord
+        ? 'border-collapse:collapse;width:100%;margin:6px 0;'
+        : 'border-collapse:collapse;width:100%;margin:5px 0;';
+      var pStyle = forWord
+        ? 'margin:0 0 6px 0;font-family:Times New Roman,serif;font-size:14pt;color:#000000;'
+        : 'margin:0 0 5px 0;';
+
+      while (i < lines.length) {
+        var ln = lines[i];
+        var tr = ln.trim();
+
+        if (!tr) { i++; continue; }
+
+        // Fenced code block
+        if (tr.indexOf('```') === 0) {
+          var codeLines = [];
+          i++;
+          while (i < lines.length && lines[i].trim().indexOf('```') !== 0) {
+            codeLines.push(escHtml(lines[i]));
+            i++;
+          }
+          i++;
+          html.push('<pre style="background:#f1f5f9;padding:6px;border-radius:4px;overflow-x:auto;font-size:11px;">' + codeLines.join('\n') + '</pre>');
+          continue;
+        }
+
+        // Markdown table
+        if (tr.indexOf('|') !== -1 && i + 1 < lines.length && isSepRow(lines[i + 1])) {
+          var hdr = parsePipeCells(ln);
+          var tHtml = '<table style="' + tblStyle + '"><thead><tr>';
+          for (var h = 0; h < hdr.length; h++) tHtml += '<th style="' + thStyle + '">' + inlineMd(escHtml(hdr[h])) + '</th>';
+          tHtml += '</tr></thead><tbody>';
+          i += 2;
+          while (i < lines.length && lines[i].trim().indexOf('|') !== -1 && lines[i].trim().length > 0) {
+            var cells = parsePipeCells(lines[i]);
+            tHtml += '<tr>';
+            for (var c = 0; c < cells.length; c++) tHtml += '<td style="' + tdStyle + '">' + inlineMd(escHtml(cells[c])) + '</td>';
+            tHtml += '</tr>';
+            i++;
+          }
+          tHtml += '</tbody></table>';
+          html.push(tHtml);
+          continue;
+        }
+
+        // Headings
+        var hMatch = tr.match(/^(#{1,4})\s+(.*)$/);
+        if (hMatch) {
+          var lvl = hMatch[1].length;
+          var hText = inlineMd(escHtml(hMatch[2]));
+          if (forWord) {
+            var fs = lvl === 1 ? '16pt' : (lvl === 2 ? '15pt' : '14pt');
+            html.push('<p style="margin:8px 0 4px 0;font-family:Times New Roman,serif;font-size:' + fs + ';font-weight:bold;color:#000000;">' + hText + '</p>');
+          } else {
+            html.push('<h4>' + hText + '</h4>');
+          }
+          i++;
+          continue;
+        }
+
+        // Unordered list
+        if (/^[-*•]\s+/.test(tr)) {
+          var ul = forWord ? '<ul style="margin:4px 0 6px 20px;font-family:Times New Roman,serif;font-size:14pt;color:#000000;">' : '<ul>';
+          while (i < lines.length && /^[-*•]\s+/.test(lines[i].trim())) {
+            ul += '<li>' + inlineMd(escHtml(lines[i].trim().replace(/^[-*•]\s+/, ''))) + '</li>';
+            i++;
+          }
+          ul += '</ul>';
+          html.push(ul);
+          continue;
+        }
+
+        // Ordered list
+        if (/^\d+[.)]\s+/.test(tr)) {
+          var ol = forWord ? '<ol style="margin:4px 0 6px 20px;font-family:Times New Roman,serif;font-size:14pt;color:#000000;">' : '<ol>';
+          while (i < lines.length && /^\d+[.)]\s+/.test(lines[i].trim())) {
+            ol += '<li>' + inlineMd(escHtml(lines[i].trim().replace(/^\d+[.)]\s+/, ''))) + '</li>';
+            i++;
+          }
+          ol += '</ol>';
+          html.push(ol);
+          continue;
+        }
+
+        // Horizontal rule
+        if (/^-{3,}$/.test(tr)) {
+          html.push('<hr style="border:none;border-top:1px solid #94a3b8;margin:6px 0;" />');
+          i++;
+          continue;
+        }
+
+        // Paragraph (group consecutive plain lines with <br>)
+        var pLines = [];
+        while (i < lines.length) {
+          var ct = lines[i].trim();
+          if (!ct || ct.indexOf('```') === 0 || /^#{1,4}\s+/.test(ct) || /^[-*•]\s+/.test(ct) || /^\d+[.)]\s+/.test(ct) || /^-{3,}$/.test(ct) || (ct.indexOf('|') !== -1 && i + 1 < lines.length && isSepRow(lines[i + 1]))) break;
+          pLines.push(inlineMd(escHtml(lines[i])));
+          i++;
+        }
+        html.push('<p style="' + pStyle + '">' + pLines.join('<br/>') + '</p>');
+      }
+
+      if (forWord) {
+        return '<div style="font-family:Times New Roman,serif;font-size:14pt;color:#000000;">' + html.join('') + '</div>';
+      }
+      return html.join('');
+    }
+
+    function stripMd(raw) {
+      return String(raw || '')
+        .replace(/\*\*/g, '')
+        .replace(/__/g, '')
+        .replace(/^#{1,4}\s+/gm, '')
+        .replace(/`/g, '')
+        .trim();
+    }
+
+    /* -------- OFFICE READ / WRITE HELPERS -------- */
+    function getDocText(scope, cb) {
+      if (scope === 'none' || !hostType) { cb(''); return; }
+      if (hostType === Office.HostType.Word) {
+        Word.run(function(ctx) {
+          var t = (scope === 'body') ? ctx.document.body : ctx.document.getSelection();
+          t.load('text');
+          return ctx.sync().then(function() { cb((t.text || '').trim()); });
+        }).catch(function() { cb(''); });
+      } else if (hostType === Office.HostType.Excel) {
+        Excel.run(function(ctx) {
+          var r = ctx.workbook.getSelectedRange();
+          r.load('values');
+          return ctx.sync().then(function() {
+            var out = [];
+            for (var i = 0; i < r.values.length; i++) out.push(r.values[i].join('\t'));
+            cb(out.join('\n').trim());
+          });
+        }).catch(function() { cb(''); });
+      } else { cb(''); }
+    }
+
+    function applyStoredHtml(rawMd, mode) {
+      if (!rawMd) return;
+      if (hostType === Office.HostType.Word) {
+        var html = mdToHtml(rawMd, true);
+        Word.run(function(ctx) {
+          var sel = ctx.document.getSelection();
+          var loc = (mode === 'after') ? Word.InsertLocation.after : Word.InsertLocation.replace;
+          if (mode === 'after') sel.insertParagraph('', Word.InsertLocation.after).insertHtml(html, Word.InsertLocation.replace);
+          else sel.insertHtml(html, loc);
+          return ctx.sync().then(function() { setStatus('✅ Formatlangan holda joylandi!'); });
+        }).catch(function() {
+          insertPlainToDoc(stripMd(rawMd), mode);
+        });
+      } else if (hostType === Office.HostType.Excel) {
+        insertPlainToDoc(stripMd(rawMd), mode);
+      } else {
+        setStatus('Hujjatga joylash Word/Excel ichida ishlaydi.', true);
+      }
+    }
+
+    function insertPlainToDoc(txt, mode) {
+      if (!txt) return;
+      if (hostType === Office.HostType.Word) {
+        Word.run(function(ctx) {
+          var sel = ctx.document.getSelection();
+          var loc = (mode === 'after') ? Word.InsertLocation.after : Word.InsertLocation.replace;
+          sel.insertText((mode === 'after' ? '\n' : '') + txt, loc);
+          return ctx.sync().then(function() { setStatus('✅ Hujjatga joylandi!'); });
+        }).catch(function(e) { setStatus('Xatolik: ' + e.message, true); });
+      } else if (hostType === Office.HostType.Excel) {
+        Excel.run(function(ctx) {
+          var r = ctx.workbook.getSelectedRange();
+          r.values = [[txt]];
+          return ctx.sync().then(function() { setStatus('✅ Yacheykaga joylandi!'); });
+        }).catch(function(e) { setStatus('Xatolik: ' + e.message, true); });
+      } else {
+        setStatus('Hujjatga joylash Word/Excel ichida ishlaydi.', true);
+      }
+    }
+
+    /* -------- UNIFIED AI CALL (GROQ + GEMINI) -------- */
+    function callAI(sysPrompt, messagesArr, cbOk, cbErr) {
+      var key = document.getElementById('apiKey').value.trim();
+      if (!key) {
+        toggleSettings();
+        setStatus('Avval ⚙️ bosib API kalitini kiriting.', true);
+        if (cbErr) cbErr('Kalit yo‘q');
+        return;
+      }
+
+      var url, headers, bodyObj;
+      if (key.indexOf('gsk_') === 0) {
+        var model = document.getElementById('groqModel').value.trim() || 'openai/gpt-oss-120b';
+        var msgs = [{ role: 'system', content: sysPrompt }];
+        for (var i = 0; i < messagesArr.length; i++) {
+          msgs.push({ role: messagesArr[i].role, content: messagesArr[i].content });
+        }
+        url = '[https://api.groq.com/openai/v1/chat/completions](https://api.groq.com/openai/v1/chat/completions)';
+        headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key };
+        bodyObj = { model: model, messages: msgs };
+      } else {
+        var contents = [];
+        for (var j = 0; j < messagesArr.length; j++) {
+          var gRole = messagesArr[j].role === 'assistant' ? 'model' : 'user';
+          var txt = messagesArr[j].content;
+          if (j === 0 && gRole === 'user') txt = sysPrompt + '\n\n' + txt;
+          contents.push({ role: gRole, parts: [{ text: txt }] });
+        }
+        url = (key.indexOf('AQ.') === 0)
+          ? '[https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=](https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=)' + key
+          : '[https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=](https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=)' + key;
+        headers = { 'Content-Type': 'application/json' };
+        bodyObj = { contents: contents };
+      }
+
+      fetch(url, { method: 'POST', headers: headers, body: JSON.stringify(bodyObj) })
+        .then(function(res) { return res.text(); })
+        .then(function(rawText) {
+          var data;
+          try { data = JSON.parse(rawText); }
+          catch (e) { throw new Error('Server noto‘g‘ri javob qaytardi.'); }
+          if (data && data.error) throw new Error(data.error.message || 'API xatosi');
+          var out = '';
+          if (data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) {
+            out = data.choices[0].message.content.trim();
+          } else if (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0]) {
+            out = data.candidates[0].content.parts[0].text.trim();
+          }
+          if (!out) throw new Error('AI javob qaytarmadi.');
+          cbOk(out);
+        })
+        .catch(function(e) {
+          var em = e && e.message ? e.message : String(e);
+          setStatus('Xato: ' + em, true);
+          if (cbErr) cbErr(em);
+        });
+    }
+
+    /* -------- CONVERSATIONAL CHAT + HISTORY -------- */
+    function getToneRule() {
+      var t = document.getElementById('chatTone').value;
+      if (t === 'rasmiy') return 'Rasmiy, ish yuritish uslubida, savodli o‘zbek tilida javob ber.';
+      if (t === 'qisqa') return 'Juda qisqa, aniq va lo‘nda javob ber.';
+      return 'Tabiiy, tushunarli va samimiy o‘zbek tilida javob ber.';
+    }
+
+    function newChat() {
+      activeChatId = null;
+      chatMessages = [];
+      renderChat();
+      setStatus('Yangi suhbat ochildi.');
+    }
+
+    function saveCurrentChat() {
+      if (chatMessages.length === 0) return;
+      if (!activeChatId) activeChatId = 'c_' + new Date().getTime();
+      var title = chatMessages[0].display || chatMessages[0].content;
+      if (title.length > 48) title = title.substring(0, 48) + '...';
+      var nowStr = new Date().toLocaleString('uz-UZ');
+      var entry = { id: activeChatId, title: title, updatedAt: nowStr, messages: chatMessages };
+      var found = false;
+      for (var i = 0; i < chatHistoryList.length; i++) {
+        if (chatHistoryList[i].id === activeChatId) { chatHistoryList[i] = entry; found = true; break; }
+      }
+      if (!found) chatHistoryList.unshift(entry);
+      if (chatHistoryList.length > 30) chatHistoryList = chatHistoryList.slice(0, 30);
+      lsSet('yordamchim_chats_v4', chatHistoryList);
+      renderHistoryList();
+    }
+
+    function renderChat() {
+      var log = document.getElementById('chatLog');
+      if (chatMessages.length === 0) {
+        log.innerHTML = '<div class="msg-empty">Savol yozing yoki hujjatdan matn belgilab, tez tugmalardan birini bosing. Suhbat davom ettiriladi.</div>';
+        return;
+      }
+      var html = '';
+      for (var i = 0; i < chatMessages.length; i++) {
+        var m = chatMessages[i];
+        if (m.role === 'user') {
+          html += '<div class="msg msg-user">' + escHtml(m.display || m.content).replace(/\n/g, '<br/>');
+          if (m.meta) html += '<div class="meta">' + escHtml(m.meta) + '</div>';
+          html += '</div>';
+        } else {
+          html += '<div class="msg msg-ai">' + mdToHtml(m.content, false) +
+            '<div class="msg-actions">' +
+            '<button class="btn btn-green btn-sm" style="width:auto;" onclick="chatAction(' + i + ',\'replace\')">Hujjatga qo‘yish</button>' +
+            '<button class="btn btn-sec btn-sm" style="width:auto;" onclick="chatAction(' + i + ',\'after\')">Pastiga</button>' +
+            '<button class="btn btn-sec btn-sm" style="width:auto;" onclick="copyText(chatMessages[' + i + '].content)">Nusxa</button>' +
+            '</div></div>';
+        }
+      }
+      log.innerHTML = html;
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function chatAction(idx, mode) {
+      if (chatMessages[idx]) applyStoredHtml(chatMessages[idx].content, mode);
+    }
+
+    function quickPrompt(text, preferSelection) {
+      document.getElementById('chatInput').value = text;
+      if (preferSelection && document.getElementById('chatScope').value === 'none') {
+        document.getElementById('chatScope').value = 'selection';
+      }
+      sendChat();
+    }
+
+    function sendChat() {
+      var prompt = document.getElementById('chatInput').value.trim();
+      if (!prompt) { setStatus('Savol yoki buyruq yozing.', true); return; }
+      var scope = document.getElementById('chatScope').value;
+      setStatus('⏳ AI o‘ylamoqda...');
+
+      getDocText(scope, function(docText) {
+        var apiContent = docText ? (prompt + '\n\nHujjat matni:\n' + docText) : prompt;
+        var meta = '';
+        if (scope === 'selection' && docText) meta = '📌 Belgilangan matn (' + docText.length + ' belgi)';
+        else if (scope === 'body' && docText) meta = '📄 Butun hujjat (' + docText.length + ' belgi)';
+        else if (scope !== 'none' && !docText && hostType) meta = 'Hujjatdan matn topilmadi';
+
+        chatMessages.push({ role: 'user', content: apiContent, display: prompt, meta: meta });
+        document.getElementById('chatInput').value = '';
+        renderChat();
+
+        var ctxSlice = chatMessages.length > 10 ? chatMessages.slice(chatMessages.length - 10) : chatMessages;
+        var sys = 'Sen Word va Excel uchun aqlli o‘zbekcha yordamchisan. ' + getToneRule() +
+          ' Agar jadval so‘ralsa, toza Markdown jadval (| ustun |) ko‘rinishida yoz.';
+
+        callAI(sys, ctxSlice, function(reply) {
+          chatMessages.push({ role: 'assistant', content: reply });
+          renderChat();
+          saveCurrentChat();
+          setStatus('✅ Javob tayyor!');
+        });
+      });
+    }
+
+    /* -------- PROOFREADING / DIFF CARDS -------- */
+    function runProofread() {
+      var scope = document.getElementById('checkScope').value;
+      setStatus('⏳ Matn tekshirilmoqda...');
+      document.getElementById('diffList').innerHTML = '';
+      document.getElementById('fixAllBtn').style.display = 'none';
+      document.getElementById('checkStatus').textContent = '';
+
+      getDocText(scope, function(docText) {
+        if (!docText) { setStatus('Avval hujjatda matn belgilang yoki «Butun hujjat»ni tanlang.', true); return; }
+        var sys = 'Sen professional o‘zbek tili muharririsan. Berilgan matndagi imlo, tinish belgisi va uslub xatolarini top. ' +
+          'Faqat sof JSON massiv qaytar, boshqa hech qanday matn yozma! Format: ' +
+          '[{"old":"asl xato qism","new":"to‘g‘ri variant","reason":"qisqa sabab"}]. ' +
+          'Muhim: har bir "old" qismi hujjatdagi aynan mavjud 1–8 so‘zli qisqa bo‘lak bo‘lsin (200 belgidan oshmasin). ' +
+          'Xato bo‘lmasa [] qaytar.';
+
+        callAI(sys, [{ role: 'user', content: docText }], function(raw) {
+          var s = raw.indexOf('[');
+          var e = raw.lastIndexOf(']');
+          if (s === -1 || e === -1 || e <= s) {
+            document.getElementById('checkStatus').textContent = 'AI JSON qaytara olmadi. Mana umumiy javob:';
+            document.getElementById('diffList').innerHTML = '<div class="diff-card">' + mdToHtml(raw, false) + '</div>';
+            setStatus('Tekshiruv yakunlandi.');
+            return;
+          }
+          try { diffItems = JSON.parse(raw.substring(s, e + 1)); }
+          catch (err) {
+            document.getElementById('checkStatus').textContent = 'Xatolar ro‘yxatini o‘qib bo‘lmadi.';
+            setStatus('JSON xato.', true);
+            return;
+          }
+          if (!diffItems || diffItems.length === 0) {
+            document.getElementById('checkStatus').textContent = '🎉 Xato topilmadi!';
+            setStatus('Xato topilmadi!');
+            return;
+          }
+          for (var i = 0; i < diffItems.length; i++) diffItems[i]._done = false;
+          renderDiffs();
+          setStatus(diffItems.length + ' ta tuzatish taklifi topildi.');
+        });
+      });
+    }
+
+    function renderDiffs() {
+      var box = document.getElementById('diffList');
+      var remaining = 0;
+      var html = '';
+      for (var i = 0; i < diffItems.length; i++) {
+        var it = diffItems[i];
+        if (it._done) continue;
+        remaining++;
+        html += '<div class="diff-card">' +
+          '<div class="diff-old">' + escHtml(it['old']) + '</div><br/>' +
+          '<div class="diff-new">' + escHtml(it['new']) + '</div>' +
+          '<div class="diff-reason">' + escHtml(it['reason'] || '') + '</div>' +
+          '<div class="row">' +
+          '<button class="btn btn-green btn-sm" onclick="applyDiff(' + i + ')">Tuzatish</button>' +
+          '<button class="btn btn-sec btn-sm" onclick="skipDiff(' + i + ')">O‘tkazish</button>' +
+          '</div></div>';
+      }
+      box.innerHTML = html;
+      document.getElementById('checkStatus').textContent = remaining > 0
+        ? (remaining + ' ta taklif qoldi:')
+        : '✅ Barcha takliflar ko‘rib chiqildi!';
+      document.getElementById('fixAllBtn').style.display = (remaining > 1 && hostType === Office.HostType.Word) ? 'block' : 'none';
+    }
+
+    function skipDiff(idx) {
+      if (diffItems[idx]) diffItems[idx]._done = true;
+      renderDiffs();
+    }
+
+    function applyDiff(idx) {
+      var it = diffItems[idx];
+      if (!it || it._done) return;
+      if (hostType !== Office.HostType.Word) { setStatus('Bu amal Word ichida ishlaydi.', true); return; }
+      var oldStr = String(it['old'] || '');
+      var newStr = String(it['new'] || '');
+      if (!oldStr || oldStr.length > 200) {
+        copyText(newStr);
+        setStatus('Bo‘lak juda uzun — yangi matn nusxalandi.', true);
+        return;
+      }
+      Word.run(function(ctx) {
+        var hits = ctx.document.body.search(oldStr, { matchCase: true });
+        hits.load('items');
+        return ctx.sync().then(function() {
+          if (hits.items.length > 0) {
+            hits.items[0].insertText(newStr, Word.InsertLocation.replace);
+            return ctx.sync().then(function() {
+              it._done = true;
+              renderDiffs();
+              setStatus('✅ Tuzatildi!');
+            });
+          } else {
+            var hits2 = ctx.document.body.search(oldStr, { matchCase: false });
+            hits2.load('items');
+            return ctx.sync().then(function() {
+              if (hits2.items.length > 0) {
+                hits2.items[0].insertText(newStr, Word.InsertLocation.replace);
+                return ctx.sync().then(function() {
+                  it._done = true;
+                  renderDiffs();
+                  setStatus('✅ Tuzatildi!');
+                });
+              } else {
+                setStatus('Hujjatda aynan shu bo‘lak topilmadi.', true);
+              }
+            });
+          }
+        });
+      }).catch(function(e) { setStatus('Xato: ' + e.message, true); });
+    }
+
+    function fixAllDiffs() {
+      if (hostType !== Office.HostType.Word) { setStatus('Word ichida ishlaydi.', true); return; }
+      setStatus('⏳ Tuzatilmoqda...');
+      Word.run(function(ctx) {
+        var pending = [];
+        for (var i = 0; i < diffItems.length; i++) {
+          var it = diffItems[i];
+          if (!it._done && it['old'] && String(it['old']).length <= 200) {
+            var h = ctx.document.body.search(String(it['old']), { matchCase: false });
+            h.load('items');
+            pending.push({ item: it, hits: h });
+          }
+        }
+        return ctx.sync().then(function() {
+          var count = 0;
+          for (var j = 0; j < pending.length; j++) {
+            if (pending[j].hits.items.length > 0) {
+              pending[j].hits.items[0].insertText(String(pending[j].item['new']), Word.InsertLocation.replace);
+              pending[j].item._done = true;
+              count++;
+            }
+          }
+          return ctx.sync().then(function() {
+            renderDiffs();
+            setStatus('✅ ' + count + ' ta xato tuzatildi!');
+          });
+        });
+      }).catch(function(e) { setStatus('Xato: ' + e.message, true); });
+    }
+
+    /* -------- TRANSLATE -------- */
+    function runTranslate() {
+      var scope = document.getElementById('trScope').value;
+      var lang = document.getElementById('trLang').value;
+      setStatus('⏳ Tarjima qilinmoqda...');
+      getDocText(scope, function(docText) {
+        if (!docText) { setStatus('Avval matnni belgilang.', true); return; }
+        var sys = 'Sen professional tarjimonsan. Faqat aniq va tabiiy tarjimani qaytar, izoh yozma.';
+        callAI(sys, [{ role: 'user', content: 'Quyidagi matnni ' + lang + ' tarjima qil:\n\n' + docText }], function(out) {
+          lastTranslateRaw = out;
+          document.getElementById('trOutText').innerHTML = mdToHtml(out, false);
+          document.getElementById('trOut').style.display = 'block';
+          setStatus('✅ Tarjima tayyor!');
+        });
+      });
+    }
+
+    /* -------- ALPHABET (FORMAT-PRESERVING) & TEXT -------- */
     function toUpper(t) { return t.toUpperCase(); }
     function toLower(t) { return t.toLowerCase(); }
     function cleanText(text) { return text.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim(); }
     function toTitleCase(text) { return text.replace(/\S+/g, function(w) { return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }); }
 
     function toCyrillic(text) {
-      var s = text.replace(/O['‘’`]/g, 'Ў').replace(/o['‘’`]/g, 'ў')
-                  .replace(/G['‘’`]/g, 'Ғ').replace(/g['‘’`]/g, 'ғ')
-                  .replace(/Sh/g, 'Ш').replace(/SH/g, 'Ш').replace(/sh/g, 'ш')
-                  .replace(/Ch/g, 'Ч').replace(/CH/g, 'Ч').replace(/ch/g, 'ч')
-                  .replace(/Yo/g, 'Ё').replace(/YO/g, 'Ё').replace(/yo/g, 'ё')
-                  .replace(/Yu/g, 'Ю').replace(/YU/g, 'Ю').replace(/yu/g, 'ю')
-                  .replace(/Ya/g, 'Я').replace(/YA/g, 'Я').replace(/ya/g, 'я')
-                  .replace(/Ts/g, 'Ц').replace(/TS/g, 'Ц').replace(/ts/g, 'ц')
-                  .replace(/['‘’`]/g, 'ъ');
-      var map = {A:'А',B:'Б',D:'Д',E:'Е',F:'Ф',G:'Г',H:'Ҳ',I:'И',J:'Ж',K:'К',L:'Л',M:'М',N:'Н',O:'О',P:'П',Q:'Қ',R:'Р',S:'С',T:'Т',U:'У',V:'В',X:'Х',Y:'Й',Z:'З',
-                 a:'а',b:'б',d:'д',e:'е',f:'ф',g:'г',h:'ҳ',i:'и',j:'ж',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',q:'қ',r:'р',s:'с',t:'т',u:'у',v:'в',x:'х',y:'й',z:'з'};
+      if (!text) return text;
+      var s = text;
+      s = s.replace(/O['‘’`ʼʻ]/g, 'Ў').replace(/o['‘’`ʼʻ]/g, 'ў');
+      s = s.replace(/G['‘’`ʼʻ]/g, 'Ғ').replace(/g['‘’`ʼʻ]/g, 'ғ');
+      s = s.replace(/SH/g, 'Ш').replace(/Sh/g, 'Ш').replace(/sh/g, 'ш');
+      s = s.replace(/CH/g, 'Ч').replace(/Ch/g, 'Ч').replace(/ch/g, 'ч');
+      s = s.replace(/YO/g, 'Ё').replace(/Yo/g, 'Ё').replace(/yo/g, 'ё');
+      s = s.replace(/YU/g, 'Ю').replace(/Yu/g, 'Ю').replace(/yu/g, 'ю');
+      s = s.replace(/YA/g, 'Я').replace(/Ya/g, 'Я').replace(/ya/g, 'я');
+      s = s.replace(/YE/g, 'Е').replace(/Ye/g, 'Е').replace(/ye/g, 'е');
+      s = s.replace(/TS/g, 'Ц').replace(/Ts/g, 'Ц').replace(/ts/g, 'ц');
+      s = s.replace(/([A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ])['‘’`ʼʻ]([A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ])/g, '$1ъ$2');
+      s = s.replace(/(^|[\s(\[«"“‘,.;:!?\-aAiIoOuUЎўАаЕеИиОоУуЭэ])([Ee])/g, function(m, p, c) {
+        return p + (c === 'E' ? 'Э' : 'э');
+      });
+      var map = {
+        A:'А',B:'Б',C:'С',D:'Д',E:'Е',F:'Ф',G:'Г',H:'Ҳ',I:'И',J:'Ж',K:'К',L:'Л',M:'М',N:'Н',O:'О',P:'П',Q:'Қ',R:'Р',S:'С',T:'Т',U:'У',V:'В',W:'В',X:'Х',Y:'Й',Z:'З',
+        a:'а',b:'б',c:'с',d:'д',e:'е',f:'ф',g:'г',h:'ҳ',i:'и',j:'ж',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',q:'қ',r:'р',s:'с',t:'т',u:'у',v:'в',w:'в',x:'х',y:'й',z:'з'
+      };
       return s.replace(/[A-Za-z]/g, function(c) { return map[c] || c; });
     }
 
+    function isUpperCyr(ch) {
+      return ch && 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯЎҚҒҲ'.indexOf(ch) !== -1;
+    }
+
     function toLatin(text) {
-      var map = {А:'A',Б:'B',В:'V',Г:'G',Д:'D',Е:'E',Ё:'Yo',Ж:'J',З:'Z',И:'I',Й:'Y',К:'K',Л:'L',М:'M',Н:'N',О:'O',П:'P',Р:'R',С:'S',Т:'T',У:'U',Ф:'F',Х:'X',Ц:'Ts',Ч:'Ch',Ш:'Sh',Ъ:"'",Э:'E',Ю:'Yu',Я:'Ya',Ў:"O‘",Қ:'Q',Ғ:"G‘",Ҳ:'H',
-                 а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'j',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ц:'ts',ч:'ch',ш:'sh',ъ:"'",э:'e',ю:'yu',я:'ya',ў:"o‘",қ:'q',ғ:"g‘",ҳ:'h'};
-      return text.replace(/[А-Яа-яЁёЎўҚқҒғҲҳ]/g, function(c) { return map[c] || c; });
-    }
-
-    function numToUzWords(str) {
-      var clean = str.replace(/[^\d]/g, '');
-      if (!clean) return str;
-      var n = parseInt(clean, 10);
-      if (n === 0) return "nol so‘m";
-      var bir = ["", "bir", "ikki", "uch", "to‘rt", "besh", "olti", "yetti", "sakkiz", "to‘qqiz"];
-      var on = ["", "o‘n", "yigirma", "o‘ttiz", "qirq", "ellik", "oltmish", "yetmish", "sakson", "to‘qson"];
-      var daraja = ["", "ming", "million", "milliard", "trillion"];
-      var res = [], i = 0;
-      while (n > 0) {
-        var g = n % 1000;
-        if (g > 0) {
-          var part = [];
-          if (Math.floor(g / 100) > 0) part.push(bir[Math.floor(g / 100)] + " yuz");
-          if (Math.floor((g % 100) / 10) > 0) part.push(on[Math.floor((g % 100) / 10)]);
-          if (g % 10 > 0) part.push(bir[g % 10]);
-          if (daraja[i]) part.push(daraja[i]);
-          res.unshift(part.join(" "));
-        }
-        n = Math.floor(n / 1000); i++;
-      }
-      return res.join(" ") + " so‘m";
-    }
-
-    function runTransform(fn, scope) {
-      scope = scope || 'selection';
-      if (hostType === Office.HostType.Word) {
-        Word.run(function(ctx) {
-          var target = (scope === 'body') ? ctx.document.body : ctx.document.getSelection();
-          target.load('text');
-          return ctx.sync().then(function() {
-            if (!target.text.trim()) { setStatus('Avval matnni belgilang.', true); return; }
-            target.insertText(fn(target.text), Word.InsertLocation.replace);
-            return ctx.sync().then(function() { setStatus('Bajarildi!'); });
-          });
-        }).catch(function(e) { setStatus('Xatolik: ' + e.message, true); });
-      } else if (hostType === Office.HostType.Excel) {
-        Excel.run(function(ctx) {
-          var range = ctx.workbook.getSelectedRange();
-          range.load('values');
-          return ctx.sync().then(function() {
-            range.values = range.values.map(function(row) {
-              return row.map(function(v) { return (typeof v === 'string' || typeof v === 'number') ? fn(String(v)) : v; });
-            });
-            return ctx.sync().then(function() { setStatus('Bajarildi!'); });
-          });
-        }).catch(function(e) { setStatus('Xatolik: ' + e.message, true); });
-      } else {
-        setStatus('Bu tugma Word yoki Excel ichida ishlaydi.', true);
-      }
-    }
-
-    function getDocText(scope, callback) {
-      if (scope === 'none' || !hostType) { callback(''); return; }
-      if (hostType === Office.HostType.Word) {
-        Word.run(function(ctx) {
-          var t = (scope === 'body') ? ctx.document.body : ctx.document.getSelection();
-          t.load('text');
-          return ctx.sync().then(function() { callback((t.text || '').trim()); });
-        }).catch(function() { callback(''); });
-      } else if (hostType === Office.HostType.Excel) {
-        Excel.run(function(ctx) {
-          var r = ctx.workbook.getSelectedRange();
-          r.load('values');
-          return ctx.sync().then(function() {
-            var txt = r.values.map(function(row) { return row.join('\t'); }).join('\n');
-            callback(txt.trim());
-          });
-        }).catch(function() { callback(''); });
-      } else {
-        callback('');
-      }
-    }
-
-    function quickAI(promptText) {
-      document.getElementById('aiPrompt').value = promptText;
-      runAI();
-    }
-
-    function runAI(customPrompt) {
-      var key = document.getElementById('apiKey').value.trim();
-      if (!key) { toggleSettings(); setStatus('Avval ⚙️ bosib API kalitini kiriting.', true); return; }
-      var scope = document.getElementById('aiScope').value;
-      var prompt = customPrompt || document.getElementById('aiPrompt').value.trim();
-      if (!prompt) { setStatus('Savol yoki vazifa yozing.', true); return; }
-
-      setStatus('⏳ AI o‘ylamoqda...');
-      getDocText(scope, function(docText) {
-        var fullPrompt = docText ? (prompt + '\n\nMatn:\n' + docText) : prompt;
-        var url, headers, bodyObj;
-
-        if (key.indexOf('gsk_') === 0) {
-          url = 'https://api.groq.com/openai/v1/chat/completions';
-          headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key };
-          bodyObj = {
-            model: 'openai/gpt-oss-120b',
-            messages: [
-              { role: 'system', content: 'Sen Word va Excel uchun aqlli o‘zbekcha yordamchisan. Aniq, savodli va lo‘nda javob ber.' },
-              { role: 'user', content: fullPrompt }
-            ]
-          };
-        } else {
-          url = (key.indexOf('AQ.') === 0)
-            ? 'https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=' + key
-            : 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + key;
-          headers = { 'Content-Type': 'application/json' };
-          bodyObj = { contents: [{ parts: [{ text: fullPrompt }] }] };
-        }
-
-        fetch(url, { method: 'POST', headers: headers, body: JSON.stringify(bodyObj) })
-          .then(function(res) { return res.json(); })
-          .then(function(data) {
-            if (data && data.error) { setStatus('API xatosi: ' + data.error.message, true); return; }
-            var out = '';
-            if (data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) {
-              out = data.choices[0].message.content.trim();
-            } else if (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0]) {
-              out = data.candidates[0].content.parts[0].text.trim();
-            }
-            if (!out) { setStatus('AI javob qaytarmadi.', true); return; }
-
-            lastAIOutput = out;
-            document.getElementById('previewText').textContent = out;
-            document.getElementById('previewBox').style.display = 'block';
-            switchTab('ai', document.querySelectorAll('.tab')[0]);
-            setStatus('✅ Natija tayyor!');
-          })
-          .catch(function(e) { setStatus('Tarmoq xatosi: ' + e.message, true); });
+      if (!text) return text;
+      var s = text;
+      s = s.replace(/(^|[\s(\[«"“‘,.;:!?\-бвгджзйклмнпрстфхцчшщъьБВГДЖЗЙКЛМНПРСТФХЦЧШЩЪЬ])([Цц])/g, function(m, p, c) {
+        return p + (c === 'Ц' ? 'S' : 's');
       });
-    }
-
-    function runTranslate() {
-      var lang = document.getElementById('trLang').value;
-      runAI('Quyidagi matnni aniq va tabiiy qilib ' + lang + ' tarjima qil (faqat tarjimani qaytar):');
-    }
-
-    function applyPreview(mode) {
-      if (!lastAIOutput) return;
-      if (hostType === Office.HostType.Word) {
-        Word.run(function(ctx) {
-          var sel = ctx.document.getSelection();
-          var loc = (mode === 'after') ? Word.InsertLocation.after : Word.InsertLocation.replace;
-          sel.insertText((mode === 'after' ? '\n' : '') + lastAIOutput, loc);
-          return ctx.sync().then(function() {
-            document.getElementById('previewBox').style.display = 'none';
-            setStatus('✅ Hujjatga joylandi!');
-          });
-        }).catch(function(e) { setStatus('Xatolik: ' + e.message, true); });
-      } else if (hostType === Office.HostType.Excel) {
-        Excel.run(function(ctx) {
-          var r = ctx.workbook.getSelectedRange();
-          r.values = [[lastAIOutput]];
-          return ctx.sync().then(function() {
-            document.getElementById('previewBox').style.display = 'none';
-            setStatus('✅ Hujjatga joylandi!');
-          });
-        }).catch(function(e) { setStatus('Xatolik: ' + e.message, true); });
-      } else {
-        setStatus('Hujjatga joylash faqat Word/Excel ichida ishlaydi.', true);
-      }
-    }
-
-    var templates = {
-      ariza: "Tashkilot rahbari\n[F.I.Sh.] ga\n[Manzil] da yashovchi\n[F.I.Sh.] dan\n\nARIZA\n\nMen, [F.I.Sh.], sizdan [ariza mazmuni] masalasida amaliy yordam berishingizni so‘rayman.\n\nSana: [kun.oy.yil]                                                  Imzo: ___________",
-      tushuntirish: "Tashkilot rahbari\n[F.I.Sh.] ga\n[Lavozim]\n[F.I.Sh.] dan\n\nTUSHUNTIRISH XATI\n\nMen, [F.I.Sh.], [sana] kuni [holat bayoni] sababli...\nKelgusida bunday holat takrorlanmasligiga kafolat beraman.\n\nSana: [kun.oy.yil]                                                  Imzo: ___________",
-      xat: "Hurmatli [F.I.Sh.]!\n\nSizga shuni ma’lum qilamizki, [xat mazmuni]...\n\nHamkorlik uchun minnatdorchilik bildiramiz.\n\nHurmat bilan,\n[Lavozim]                                                              [F.I.Sh.]",
-      dalolatnoma: "DALOLATNOMA\n\n[Sana]                                                                    [Shahar/Tuman]\n\nBiz, quyida imzo chekuvchilar: [F.I.Sh. 1], [F.I.Sh. 2] ushbu dalolatnomani quyidagilar haqida tuzdik:\n1. [Band mazmuni]\n2. [Band mazmuni]\n\nImzolar:\n1. _______________ [F.I.Sh.]\n2. _______________ [F.I.Sh.]"
-    };
-
-    function insertTemplate(key) {
-      if (hostType !== Office.HostType.Word) { setStatus('Shablonlar Word ichida ishlaydi.', true); return; }
-      Word.run(function(ctx) {
-        ctx.document.getSelection().insertText(templates[key], Word.InsertLocation.replace);
-        return ctx.sync().then(function() { setStatus('✅ Shablon qo‘yildi!'); });
-      }).catch(function(e) { setStatus('Xatolik: ' + e.message, true); });
-    }
-
-    function formatOfficial() {
-      if (hostType !== Office.HostType.Word) { setStatus('Bu funksiya Word ichida ishlaydi.', true); return; }
-      Word.run(function(ctx) {
-        var body = ctx.document.body;
-        body.font.name = 'Times New Roman';
-        body.font.size = 14;
-        body.font.color = '#000000';
-        return ctx.sync().then(function() { setStatus('✅ Times New Roman 14 qo‘llandi!'); });
-      }).catch(function(e) { setStatus('Xatolik: ' + e.message, true); });
-    }
-
-    function formatHeading() {
-      if (hostType !== Office.HostType.Word) { setStatus('Bu funksiya Word ichida ishlaydi.', true); return; }
-      Word.run(function(ctx) {
-        var sel = ctx.document.getSelection();
-        sel.font.name = 'Times New Roman';
-        sel.font.size = 16;
-        sel.font.bold = true;
-        return ctx.sync().then(function() { setStatus('✅ Sarlavha formati qo‘llandi!'); });
-      }).catch(function(e) { setStatus('Xatolik: ' + e.message, true); });
-    }
-  </script>
-</body>
-</html>
+      s = s.replace(/(^|[\s(\[«"“‘,.;:!?\-аеёиоуэюяўъьАЕЁИОУЭЮЯЎЪЬ])([Ее])/g, function(m, p, c, idx, whole) {
+        if (c === 'Е') {
+          var next = whole.charAt(idx + m.length);
+          return p + (isUpperCyr(next) ? 'YE' : 'Ye');
+        }
+        return p + 'ye';
+      });
+      var map = {
+        А:'A',Б:'B',В:'V',Г:'G',Д:'D',Е:'E',Ж:'J',З:'Z',И:'I',Й:'Y',К:'K',Л:'L',М:'M',Н:'N',О:'O',П:'P',Р:'R',С:'S',Т:'T',У:'U',Ф:'F',Х:'X',Ъ:'’',Ы:'I',Ь:'',Э:'E',Ў:'O‘',Қ:'Q',Ғ:'G‘',Ҳ:'H',
+        а:'a',б:'b',в:'v',г:'g',д:'
