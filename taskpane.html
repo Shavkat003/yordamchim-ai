@@ -6,33 +6,28 @@
   <title>Yordamchim AI</title>
   <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
   <style>
-    :root {
-      --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0;
-      --text: #0f172a; --muted: #64748b;
-      --primary: #2563eb; --primary-hover: #1d4ed8;
-    }
     * { box-sizing: border-box; }
-    body { font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; background: var(--bg); color: var(--text); font-size: 13px; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; font-size: 13px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: #fff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 10; }
     .brand { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 15px; }
     .badge { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: #ecfdf5; color: #059669; font-weight: 600; border: 1px solid #a7f3d0; }
-    .icon-btn { background: #f1f5f9; border: 1px solid var(--border); border-radius: 8px; padding: 5px 8px; cursor: pointer; font-size: 14px; }
-    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px 12px; background: #fff; border-bottom: 1px solid var(--border); }
-    .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 4px; border-radius: 10px; border: 1px solid transparent; background: #f8fafc; cursor: pointer; font-size: 11px; font-weight: 600; color: var(--muted); }
+    .icon-btn { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 14px; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px 12px; background: #fff; border-bottom: 1px solid #e2e8f0; }
+    .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 4px; border-radius: 10px; border: 1px solid transparent; background: #f8fafc; cursor: pointer; font-size: 11px; font-weight: 600; color: #64748b; }
     .tab span { font-size: 16px; }
-    .tab.active { background: #eff6ff; color: var(--primary); border-color: #bfdbfe; }
+    .tab.active { background: #eff6ff; color: #2563eb; border-color: #bfdbfe; }
     .content { padding: 12px; }
     .panel { display: none; }
     .panel.active { display: block; }
     .hero { background: linear-gradient(135deg, #eff6ff 0%, #ecfdf5 100%); border: 1px solid #dbeafe; border-radius: 12px; padding: 12px; margin-bottom: 10px; text-align: center; }
     .hero h3 { margin: 0 0 4px; font-size: 15px; }
-    .hero p { margin: 0; font-size: 12px; color: var(--muted); }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
-    .card-title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; }
+    .hero p { margin: 0; font-size: 12px; color: #64748b; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    .card-title { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 8px; }
     textarea, input, select { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 13px; margin-bottom: 8px; outline: none; background: #fff; }
-    .btn { width: 100%; padding: 9px 12px; border: none; border-radius: 8px; background: var(--primary); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
-    .btn:hover { background: var(--primary-hover); }
-    .btn-sec { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
+    .btn { width: 100%; padding: 9px 12px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn:hover { background: #1d4ed8; }
+    .btn-sec { background: #f1f5f9; color: #0f172a; border: 1px solid #e2e8f0; }
     .btn-green { background: #059669; color: #fff; }
     .row { display: flex; gap: 6px; margin-bottom: 6px; }
     .row .btn { flex: 1; }
@@ -41,8 +36,8 @@
     #previewBox { display: none; background: #f0fdf4; border: 1px solid #86efac; border-radius: 10px; padding: 10px; margin-top: 10px; }
     #previewText { white-space: pre-wrap; font-size: 12.5px; max-height: 200px; overflow-y: auto; background: #fff; padding: 8px; border-radius: 6px; border: 1px solid #dcfce7; margin-bottom: 8px; }
     #settingsModal { display: none; background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; margin: 10px 12px 0; }
-    #status { position: fixed; bottom: 0; left: 0; right: 0; padding: 7px 12px; font-size: 12px; font-weight: 600; background: #fff; border-top: 1px solid var(--border); color: #059669; min-height: 30px; }
-    .spacer { height: 40px; }
+    #status { position: fixed; bottom: 0; left: 0; right: 0; padding: 7px 12px; font-size: 12px; font-weight: 600; background: #fff; border-top: 1px solid #e2e8f0; color: #059669; min-height: 30px; }
+    .spacer { height: 45px; }
   </style>
 </head>
 <body>
@@ -134,8 +129,8 @@
           <button class="btn btn-sec" onclick="runTransform(cleanText)">Bo‘shliqlarni tozalash</button>
         </div>
         <div class="row">
-          <button class="btn btn-sec" onclick="runTransform(function(t){return t.toUpperCase();})">KATTA</button>
-          <button class="btn btn-sec" onclick="runTransform(function(t){return t.toLowerCase();})">kichik</button>
+          <button class="btn btn-sec" onclick="runTransform(toUpper)">KATTA</button>
+          <button class="btn btn-sec" onclick="runTransform(toLower)">kichik</button>
           <button class="btn btn-sec" onclick="runTransform(toTitleCase)">Bosh Harf</button>
         </div>
       </div>
@@ -144,7 +139,7 @@
     <div id="tab-num" class="panel">
       <div class="card">
         <div class="card-title">Sonlarni so‘z bilan yozish</div>
-        <p style="margin:0 0 8px; color:var(--muted); font-size:12px;">Hujjatda raqamni belgilang (masalan: <b>1250000</b>) va tugmani bosing:</p>
+        <p style="margin:0 0 8px; color:#64748b; font-size:12px;">Hujjatda raqamni belgilang (masalan: <b>1250000</b>) va tugmani bosing:</p>
         <button class="btn" onclick="runTransform(numToUzWords)">🇺🇿 So‘zga o‘girish (so‘m)</button>
       </div>
     </div>
@@ -177,17 +172,26 @@
     var hostType = null;
     var lastAIOutput = '';
 
-    Office.onReady(function(info) {
-      hostType = info.host;
-      var badge = document.getElementById('hostBadge');
-      if (hostType === Office.HostType.Word) badge.textContent = 'Word ulandi';
-      else if (hostType === Office.HostType.Excel) badge.textContent = 'Excel ulandi';
-      else badge.textContent = 'Brauzer';
-      try {
-        var savedKey = localStorage.getItem('yordamchim_key');
-        if (savedKey) document.getElementById('apiKey').value = savedKey;
-      } catch (e) {}
-    });
+    window.onerror = function(msg) {
+      setStatus('Xato: ' + msg, true);
+    };
+
+    try {
+      var savedKey = localStorage.getItem('yordamchim_key');
+      if (savedKey) document.getElementById('apiKey').value = savedKey;
+    } catch (e) {}
+
+    if (typeof Office !== 'undefined' && Office.onReady) {
+      Office.onReady(function(info) {
+        hostType = info ? info.host : null;
+        var badge = document.getElementById('hostBadge');
+        if (hostType === Office.HostType.Word) badge.textContent = 'Word ulandi';
+        else if (hostType === Office.HostType.Excel) badge.textContent = 'Excel ulandi';
+        else badge.textContent = 'Brauzer';
+      });
+    } else {
+      document.getElementById('hostBadge').textContent = 'Brauzer';
+    }
 
     function setStatus(msg, isErr) {
       var el = document.getElementById('status');
@@ -197,7 +201,7 @@
 
     function toggleSettings() {
       var m = document.getElementById('settingsModal');
-      m.style.display = m.style.display === 'block' ? 'none' : 'block';
+      m.style.display = (m.style.display === 'block') ? 'none' : 'block';
     }
 
     function saveKey() {
@@ -214,6 +218,11 @@
       el.classList.add('active');
       document.getElementById('tab-' + name).classList.add('active');
     }
+
+    function toUpper(t) { return t.toUpperCase(); }
+    function toLower(t) { return t.toLowerCase(); }
+    function cleanText(text) { return text.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim(); }
+    function toTitleCase(text) { return text.replace(/\S+/g, function(w) { return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }); }
 
     function toCyrillic(text) {
       var s = text.replace(/O['‘’`]/g, 'Ў').replace(/o['‘’`]/g, 'ў')
@@ -234,14 +243,6 @@
       var map = {А:'A',Б:'B',В:'V',Г:'G',Д:'D',Е:'E',Ё:'Yo',Ж:'J',З:'Z',И:'I',Й:'Y',К:'K',Л:'L',М:'M',Н:'N',О:'O',П:'P',Р:'R',С:'S',Т:'T',У:'U',Ф:'F',Х:'X',Ц:'Ts',Ч:'Ch',Ш:'Sh',Ъ:"'",Э:'E',Ю:'Yu',Я:'Ya',Ў:"O‘",Қ:'Q',Ғ:"G‘",Ҳ:'H',
                  а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'j',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ц:'ts',ч:'ch',ш:'sh',ъ:"'",э:'e',ю:'yu',я:'ya',ў:"o‘",қ:'q',ғ:"g‘",ҳ:'h'};
       return text.replace(/[А-Яа-яЁёЎўҚқҒғҲҳ]/g, function(c) { return map[c] || c; });
-    }
-
-    function cleanText(text) {
-      return text.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
-    }
-
-    function toTitleCase(text) {
-      return text.replace(/\S+/g, function(w) { return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); });
     }
 
     function numToUzWords(str) {
@@ -268,17 +269,180 @@
       return res.join(" ") + " so‘m";
     }
 
-    async function runTransform(fn, scope) {
+    function runTransform(fn, scope) {
       scope = scope || 'selection';
-      try {
-        if (hostType === Office.HostType.Word) {
-          await Word.run(async function(ctx) {
-            var target = scope === 'body' ? ctx.document.body : ctx.document.getSelection();
-            target.load('text');
-            await ctx.sync();
-            if (!target.text.trim()) return setStatus('Avval matnni belgilang.', true);
+      if (hostType === Office.HostType.Word) {
+        Word.run(function(ctx) {
+          var target = (scope === 'body') ? ctx.document.body : ctx.document.getSelection();
+          target.load('text');
+          return ctx.sync().then(function() {
+            if (!target.text.trim()) { setStatus('Avval matnni belgilang.', true); return; }
             target.insertText(fn(target.text), Word.InsertLocation.replace);
-            await ctx.sync();
-            setStatus('Bajarildi!');
+            return ctx.sync().then(function() { setStatus('Bajarildi!'); });
           });
-        } else if (hostType === Office.HostType
+        }).catch(function(e) { setStatus('Xatolik: ' + e.message, true); });
+      } else if (hostType === Office.HostType.Excel) {
+        Excel.run(function(ctx) {
+          var range = ctx.workbook.getSelectedRange();
+          range.load('values');
+          return ctx.sync().then(function() {
+            range.values = range.values.map(function(row) {
+              return row.map(function(v) { return (typeof v === 'string' || typeof v === 'number') ? fn(String(v)) : v; });
+            });
+            return ctx.sync().then(function() { setStatus('Bajarildi!'); });
+          });
+        }).catch(function(e) { setStatus('Xatolik: ' + e.message, true); });
+      } else {
+        setStatus('Bu tugma Word yoki Excel ichida ishlaydi.', true);
+      }
+    }
+
+    function getDocText(scope, callback) {
+      if (scope === 'none' || !hostType) { callback(''); return; }
+      if (hostType === Office.HostType.Word) {
+        Word.run(function(ctx) {
+          var t = (scope === 'body') ? ctx.document.body : ctx.document.getSelection();
+          t.load('text');
+          return ctx.sync().then(function() { callback((t.text || '').trim()); });
+        }).catch(function() { callback(''); });
+      } else if (hostType === Office.HostType.Excel) {
+        Excel.run(function(ctx) {
+          var r = ctx.workbook.getSelectedRange();
+          r.load('values');
+          return ctx.sync().then(function() {
+            var txt = r.values.map(function(row) { return row.join('\t'); }).join('\n');
+            callback(txt.trim());
+          });
+        }).catch(function() { callback(''); });
+      } else {
+        callback('');
+      }
+    }
+
+    function quickAI(promptText) {
+      document.getElementById('aiPrompt').value = promptText;
+      runAI();
+    }
+
+    function runAI(customPrompt) {
+      var key = document.getElementById('apiKey').value.trim();
+      if (!key) { toggleSettings(); setStatus('Avval ⚙️ bosib API kalitini kiriting.', true); return; }
+      var scope = document.getElementById('aiScope').value;
+      var prompt = customPrompt || document.getElementById('aiPrompt').value.trim();
+      if (!prompt) { setStatus('Savol yoki vazifa yozing.', true); return; }
+
+      setStatus('⏳ AI o‘ylamoqda...');
+      getDocText(scope, function(docText) {
+        var fullPrompt = docText ? (prompt + '\n\nMatn:\n' + docText) : prompt;
+        var url, headers, bodyObj;
+
+        if (key.indexOf('gsk_') === 0) {
+          url = 'https://api.groq.com/openai/v1/chat/completions';
+          headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key };
+          bodyObj = {
+            model: 'llama-3.3-70b-versatile',
+            messages: [
+              { role: 'system', content: 'Sen Word va Excel uchun aqlli o‘zbekcha yordamchisan. Aniq, savodli va lo‘nda javob ber.' },
+              { role: 'user', content: fullPrompt }
+            ]
+          };
+        } else {
+          url = (key.indexOf('AQ.') === 0)
+            ? 'https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=' + key
+            : 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + key;
+          headers = { 'Content-Type': 'application/json' };
+          bodyObj = { contents: [{ parts: [{ text: fullPrompt }] }] };
+        }
+
+        fetch(url, { method: 'POST', headers: headers, body: JSON.stringify(bodyObj) })
+          .then(function(res) { return res.json(); })
+          .then(function(data) {
+            if (data && data.error) { setStatus('API xatosi: ' + data.error.message, true); return; }
+            var out = '';
+            if (data && data.choices && data.choices[0] && data.choices[0].message) {
+              out = data.choices[0].message.content.trim();
+            } else if (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0]) {
+              out = data.candidates[0].content.parts[0].text.trim();
+            }
+            if (!out) { setStatus('AI javob qaytarmadi.', true); return; }
+
+            lastAIOutput = out;
+            document.getElementById('previewText').textContent = out;
+            document.getElementById('previewBox').style.display = 'block';
+            switchTab('ai', document.querySelectorAll('.tab')[0]);
+            setStatus('✅ Natija tayyor!');
+          })
+          .catch(function(e) { setStatus('Tarmoq xatosi: ' + e.message, true); });
+      });
+    }
+
+    function runTranslate() {
+      var lang = document.getElementById('trLang').value;
+      runAI('Quyidagi matnni aniq va tabiiy qilib ' + lang + ' tarjima qil (faqat tarjimani qaytar):');
+    }
+
+    function applyPreview(mode) {
+      if (!lastAIOutput) return;
+      if (hostType === Office.HostType.Word) {
+        Word.run(function(ctx) {
+          var sel = ctx.document.getSelection();
+          var loc = (mode === 'after') ? Word.InsertLocation.after : Word.InsertLocation.replace;
+          sel.insertText((mode === 'after' ? '\n' : '') + lastAIOutput, loc);
+          return ctx.sync().then(function() {
+            document.getElementById('previewBox').style.display = 'none';
+            setStatus('✅ Hujjatga joylandi!');
+          });
+        }).catch(function(e) { setStatus('Xatolik: ' + e.message, true); });
+      } else if (hostType === Office.HostType.Excel) {
+        Excel.run(function(ctx) {
+          var r = ctx.workbook.getSelectedRange();
+          r.values = [[lastAIOutput]];
+          return ctx.sync().then(function() {
+            document.getElementById('previewBox').style.display = 'none';
+            setStatus('✅ Hujjatga joylandi!');
+          });
+        }).catch(function(e) { setStatus('Xatolik: ' + e.message, true); });
+      } else {
+        setStatus('Hujjatga joylash faqat Word/Excel ichida ishlaydi.', true);
+      }
+    }
+
+    var templates = {
+      ariza: "Tashkilot rahbari\n[F.I.Sh.] ga\n[Manzil] da yashovchi\n[F.I.Sh.] dan\n\nARIZA\n\nMen, [F.I.Sh.], sizdan [ariza mazmuni] masalasida amaliy yordam berishingizni so‘rayman.\n\nSana: [kun.oy.yil]                                                  Imzo: ___________",
+      tushuntirish: "Tashkilot rahbari\n[F.I.Sh.] ga\n[Lavozim]\n[F.I.Sh.] dan\n\nTUSHUNTIRISH XATI\n\nMen, [F.I.Sh.], [sana] kuni [holat bayoni] sababli...\nKelgusida bunday holat takrorlanmasligiga kafolat beraman.\n\nSana: [kun.oy.yil]                                                  Imzo: ___________",
+      xat: "Hurmatli [F.I.Sh.]!\n\nSizga shuni ma’lum qilamizki, [xat mazmuni]...\n\nHamkorlik uchun minnatdorchilik bildiramiz.\n\nHurmat bilan,\n[Lavozim]                                                              [F.I.Sh.]",
+      dalolatnoma: "DALOLATNOMA\n\n[Sana]                                                                    [Shahar/Tuman]\n\nBiz, quyida imzo chekuvchilar: [F.I.Sh. 1], [F.I.Sh. 2] ushbu dalolatnomani quyidagilar haqida tuzdik:\n1. [Band mazmuni]\n2. [Band mazmuni]\n\nImzolar:\n1. _______________ [F.I.Sh.]\n2. _______________ [F.I.Sh.]"
+    };
+
+    function insertTemplate(key) {
+      if (hostType !== Office.HostType.Word) { setStatus('Shablonlar Word ichida ishlaydi.', true); return; }
+      Word.run(function(ctx) {
+        ctx.document.getSelection().insertText(templates[key], Word.InsertLocation.replace);
+        return ctx.sync().then(function() { setStatus('✅ Shablon qo‘yildi!'); });
+      }).catch(function(e) { setStatus('Xatolik: ' + e.message, true); });
+    }
+
+    function formatOfficial() {
+      if (hostType !== Office.HostType.Word) { setStatus('Bu funksiya Word ichida ishlaydi.', true); return; }
+      Word.run(function(ctx) {
+        var body = ctx.document.body;
+        body.font.name = 'Times New Roman';
+        body.font.size = 14;
+        body.font.color = '#000000';
+        return ctx.sync().then(function() { setStatus('✅ Times New Roman 14 qo‘llandi!'); });
+      }).catch(function(e) { setStatus('Xatolik: ' + e.message, true); });
+    }
+
+    function formatHeading() {
+      if (hostType !== Office.HostType.Word) { setStatus('Bu funksiya Word ichida ishlaydi.', true); return; }
+      Word.run(function(ctx) {
+        var sel = ctx.document.getSelection();
+        sel.font.name = 'Times New Roman';
+        sel.font.size = 16;
+        sel.font.bold = true;
+        return ctx.sync().then(function() { setStatus('✅ Sarlavha formati qo‘llandi!'); });
+      }).catch(function(e) { setStatus('Xatolik: ' + e.message, true); });
+    }
+  </script>
+</body>
+</html>
